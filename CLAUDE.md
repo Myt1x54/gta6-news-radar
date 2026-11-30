@@ -323,6 +323,20 @@ enrichment). AI backfill spreads 24 stories/run until all are enriched.
       always protects. The "Vercel Authentication" toggle is greyed ("additional
       permissions") but irrelevant. **Always share the production domain, not
       deployment URLs.**
+- [ ] **GitHub 60-day auto-disable hit digest + youtube (2026-11-30).** GitHub
+      disables `schedule:` workflows after 60 days of no commits. ~late Nov (60
+      days after the 2026-09-25 commits) it disabled `digest.yml` + `youtube.yml`
+      — both stopped ~5 days (youtube last ran ~5.6d ago, digest ~4.9d ago). User
+      re-enabled them. `collect` was UNAFFECTED (cron-job.org dispatches it via
+      workflow_dispatch, immune to the disable). **Permanent fix: add cron-job.org
+      jobs for digest.yml (daily) + youtube.yml (every 3h) via workflow_dispatch,
+      OR commit periodically (any push resets the 60-day clock).** As of 2026-11-30
+      the system is healthy: collect running (last 3 min ago), 19,320 stories /
+      18,934 enriched.
+- [ ] **Stories accumulate forever (2026-11-30):** housekeeping deletes old
+      ARTICLES (>60d) + trends (>14d) but NOT stories. 19,320 stories after ~2
+      months (~300/day net). Fine for Supabase 500MB now; add story retention
+      (e.g. delete stories with status new/rejected older than N days) if it grows.
 - [ ] **web dev server must use webpack, not Turbopack** on this machine. Next 16
       Turbopack DEV fails to resolve `@swc/helpers/_/_interop_require_*` (500s),
       while the production `next build` (also Turbopack) resolves them fine.
