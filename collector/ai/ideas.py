@@ -121,8 +121,9 @@ payoff, ideally loopable. Title at most 50 characters. hook = the first 2 second
 must stop the scroll. outline = 3-4 beats including on-screen text cues.
 
 category = one of: {", ".join(CATEGORIES)}.
-potential (integer 0-10) = demand x novelty x feasibility x fit. Be honest; most
-ideas are not an 8+.
+potential (integer 0-10) = demand x novelty x feasibility x fit. Spread the scores
+so the best picks stand out: at most 2 ideas in the whole batch may score 9 or 10,
+and most ideas should land between 5 and 7.
 why_now = one sentence citing the trend signal (for example "Drift Shorts are pulling
 150K views/hour").
 trend_refs = short strings: the trending video titles or keywords it builds on.
