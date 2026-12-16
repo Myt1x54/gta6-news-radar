@@ -153,6 +153,18 @@ ARTICLE_RETENTION_DAYS = 60   # delete raw articles older than this
 TRENDS_RETENTION_DAYS = 14    # delete youtube_trends snapshots older than this
 RANK_RECOMPUTE_MAX_AGE_HOURS = 48  # re-rank stories younger than this each run
 
+# Ideas tab (channel_ideas.py): a fresh batch whenever the last one is older than
+# IDEAS_REFRESH_HOURS (11h -> at least twice a day), triggered from the collect
+# workflow. IDEAS_MIN_RETRY_MINUTES stops a failing run from re-spending YouTube
+# quota every 10 minutes.
+IDEAS_REFRESH_HOURS = 11
+IDEAS_MIN_RETRY_MINUTES = 60
+IDEAS_LONG_COUNT = 6
+IDEAS_SHORT_COUNT = 8
+IDEAS_RETENTION_DAYS = 30     # unsaved ideas older than this are deleted
+SHORTS_MAX_SECONDS = 180      # YouTube Shorts can be up to 3 minutes
+LONG_MIN_SECONDS = 240
+
 # AI enrichment throughput (protects Gemini/Groq free quotas).
 AI_BATCH_SIZE = 6              # stories per AI call
 AI_MAX_STORIES_PER_RUN = 24    # cap enrichment per run; backfill spreads out

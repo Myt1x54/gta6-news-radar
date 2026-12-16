@@ -246,6 +246,97 @@ def delete_old_trends(client, days: int) -> int:
     return len(resp.data or [])
 
 
+# ---------------------------------------------------------------------------
+# channel_ideas (Ideas tab)
+# ---------------------------------------------------------------------------
+def _parse_ts(value: Any) -> datetime | None:
+    if not value:
+        return None
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+
+
+def get_latest_ideas_batch_at(client) -> datetime | None:
+    resp = (
+        client.table("channel_ideas")
+        .select("batch_at")
+        .order("batch_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    return _parse_ts(resp.data[0]["batch_at"]) if resp.data else None
+
+
+def get_last_run_started(client, job: str) -> datetime | None:
+    resp = (
+        client.table("runs")
+        .select("started_at")
+        .eq("job", job)
+        .order("started_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    return _parse_ts(resp.data[0]["started_at"]) if resp.data else None
+
+
+def get_idea_stories(client, hours: int, limit: int) -> list[dict[str, Any]]:
+    """Top enriched stories from the last `hours`, best rank first."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+    resp = (
+        client.table("stories")
+        .select("id,headline,summary,category,video_score,rank_score,source_count")
+        .not_.is_("ai_model_used", "null")
+        .gte("first_seen_at", cutoff)
+        .order("rank_score", desc=True)
+        .limit(limit)
+        .execute()
+    )
+    return resp.data
+
+
+def get_recent_idea_titles(client, limit: int = 30) -> list[str]:
+    resp = (
+        client.table("channel_ideas")
+        .select("title")
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+    )
+    return [r["title"] for r in resp.data]
+
+
+def get_idea_feedback(client, limit: int = 25) -> list[dict[str, Any]]:
+    """Ideas the creator acted on (used / saved / skipped), newest first."""
+    resp = (
+        client.table("channel_ideas")
+        .select("title,kind,status")
+        .in_("status", ["used", "saved", "skipped"])
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+    )
+    return resp.data
+
+
+def insert_channel_ideas(client, rows: list[dict[str, Any]]) -> int:
+    if not rows:
+        return 0
+    client.table("channel_ideas").insert(rows).execute()
+    return len(rows)
+
+
+def delete_old_ideas(client, days: int) -> int:
+    """Drop old ideas the creator never saved or used."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    resp = (
+        client.table("channel_ideas")
+        .delete()
+        .lt("batch_at", cutoff)
+        .in_("status", ["new", "skipped"])
+        .execute()
+    )
+    return len(resp.data or [])
+
+
 def get_best_ideas_for(client, story_ids: list[str]) -> dict[str, dict[str, Any]]:
     """Return one representative video idea per story (first found)."""
     out: dict[str, dict[str, Any]] = {}

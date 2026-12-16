@@ -223,6 +223,34 @@ stored 40 trending videos (101 units used, soft cap 3000/day). Modules:
 - Skipped (deferred): clustering AI tie-breaker (optional, lexical clustering
   deemed good enough).
 
+**Ideas tab (2026-12-16) — BUILT**, pending user running migration 0002.
+- `supabase/migrations/0002_channel_ideas.sql` — `channel_ideas` table (batch_at,
+  kind long|short, title, hook, angle, outline jsonb, why_now, potential 0-10,
+  based_on {trends, story_ids}, status new|saved|used|skipped) + RLS.
+- `collector/ai/ideas.py` — planning prompt (criteria: demand/velocity, gap,
+  freshness, honesty re leaks, English GTA 6 channel fit; long 8-15min w/ 4-6
+  beats, Shorts <=60s w/ 3-4 beats), pydantic schema, Gemini→Groq, retry on bad
+  JSON, wait+retry once on 503/429, MAX_OUTPUT_TOKENS=16000.
+- `collector/channel_ideas.py` — gate: generate only if latest batch >11h old
+  AND no attempt in last 60 min (protects YT quota); `--force` overrides.
+  Signals: 2 YouTube searches (videoDuration short + medium, relevanceLanguage=en,
+  48h, ~202 units) split by real duration (Shorts <=180s, long >=240s), trending
+  keywords, top 12 stories (refs S1..), last 30 pitched titles (no repeats),
+  used/saved/skipped feedback. Falls back to stored trends if YT fails. Deletes
+  unsaved ideas >30d. Logs `ideas` run (errors.ai shown on page).
+- `youtube_api.py`: search_recent(duration, language), fetch_video_stats
+  (with_duration), parse_iso_duration; trends job rows unchanged.
+- Scheduling: `ideas` job added to collect.yml (parallel job, rides the
+  cron-job.org 10-min trigger; exits in seconds unless due) → ≥2 batches/day.
+  `ideas.yml` = manual forced refresh (workflow_dispatch).
+- Web: `/ideas` page (latest batch Long-form + Shorts, saved across batches,
+  updated/next-refresh, last-failure banner, migration hint) + `IdeaCard.tsx`
+  (potential badge, hook, why-now, expandable plan, Save/Used/Skip, Copy).
+  Header nav Feed | Ideas | Trending | Settings (brand text hidden on mobile).
+- Config: IDEAS_REFRESH_HOURS=11, IDEAS_MIN_RETRY_MINUTES=60, 6 long + 8 shorts.
+- 12 new tests (test_channel_ideas) → 61 total. Dry run verified: 14 ideas via
+  gemini-3.5-flash-lite from live YT + stories.
+
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,
 clustering AI tie-breaker, raise alert threshold once reddit+youtube signals mature.

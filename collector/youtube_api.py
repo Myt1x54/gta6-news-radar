@@ -61,6 +61,20 @@ def extract_topic_keywords(title: str | None, tags: list[str] | None = None, lim
     return out[:limit]
 
 
+_ISO_DUR_RE = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$")
+
+
+def parse_iso_duration(value: str | None) -> int | None:
+    """ISO-8601 video duration (e.g. 'PT1M5S') -> seconds. None if unparseable."""
+    if not value:
+        return None
+    m = _ISO_DUR_RE.match(value)
+    if not m:
+        return None
+    d, h, mi, s = (int(x) if x else 0 for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
 def parse_search_ids(payload: dict[str, Any]) -> list[str]:
     ids: list[str] = []
     for item in payload.get("items", []):
@@ -80,46 +94,68 @@ def parse_videos(payload: dict[str, Any], now: datetime | None = None) -> list[d
         published = _parse_dt(snippet.get("publishedAt"))
         views = int(stats["viewCount"]) if stats.get("viewCount") is not None else None
         title = snippet.get("title")
-        rows.append(
-            {
-                "video_id": item.get("id"),
-                "channel": snippet.get("channelTitle"),
-                "title": title,
-                "published_at": published.isoformat() if published else None,
-                "views": views,
-                "view_velocity": compute_velocity(views, published, now),
-                "topic_keywords": extract_topic_keywords(title, snippet.get("tags")),
-            }
-        )
+        row = {
+            "video_id": item.get("id"),
+            "channel": snippet.get("channelTitle"),
+            "title": title,
+            "published_at": published.isoformat() if published else None,
+            "views": views,
+            "view_velocity": compute_velocity(views, published, now),
+            "topic_keywords": extract_topic_keywords(title, snippet.get("tags")),
+        }
+        # Only present when contentDetails was requested (ideas job); the trends
+        # job doesn't ask for it, so its rows keep matching the table columns.
+        if "contentDetails" in item:
+            row["duration_s"] = parse_iso_duration(item["contentDetails"].get("duration"))
+        rows.append(row)
     return rows
 
 
 # ---------------------------------------------------------------------------
 # HTTP (network)
 # ---------------------------------------------------------------------------
-def search_recent(http, api_key: str, query: str, published_after_iso: str, max_results: int = 50) -> tuple[list[str], int]:
-    resp = http.get(
-        f"{API_BASE}/search",
-        params={
-            "key": api_key,
-            "q": query,
-            "part": "snippet",
-            "type": "video",
-            "order": "viewCount",
-            "publishedAfter": published_after_iso,
-            "maxResults": max_results,
-        },
-        timeout=25,
-    )
+def search_recent(
+    http,
+    api_key: str,
+    query: str,
+    published_after_iso: str,
+    max_results: int = 50,
+    duration: str | None = None,
+    language: str | None = None,
+) -> tuple[list[str], int]:
+    """search.list, most-viewed first. `duration`: 'short' (<4m), 'medium'
+    (4-20m) or 'long' (>20m) to filter by video length. `language` (e.g. 'en')
+    biases results toward that language."""
+    params = {
+        "key": api_key,
+        "q": query,
+        "part": "snippet",
+        "type": "video",
+        "order": "viewCount",
+        "publishedAfter": published_after_iso,
+        "maxResults": max_results,
+    }
+    if duration:
+        params["videoDuration"] = duration
+    if language:
+        params["relevanceLanguage"] = language
+    resp = http.get(f"{API_BASE}/search", params=params, timeout=25)
     resp.raise_for_status()
     return parse_search_ids(resp.json()), SEARCH_COST
 
 
-def fetch_video_stats(http, api_key: str, video_ids: list[str], now: datetime | None = None) -> tuple[list[dict[str, Any]], int]:
+def fetch_video_stats(
+    http,
+    api_key: str,
+    video_ids: list[str],
+    now: datetime | None = None,
+    with_duration: bool = False,
+) -> tuple[list[dict[str, Any]], int]:
     if not video_ids:
         return [], 0
     units = 0
     rows: list[dict[str, Any]] = []
+    part = "snippet,statistics,contentDetails" if with_duration else "snippet,statistics"
     for i in range(0, len(video_ids), 50):
         chunk = video_ids[i : i + 50]
         resp = http.get(
@@ -127,7 +163,7 @@ def fetch_video_stats(http, api_key: str, video_ids: list[str], now: datetime | 
             params={
                 "key": api_key,
                 "id": ",".join(chunk),
-                "part": "snippet,statistics",
+                "part": part,
             },
             timeout=25,
         )

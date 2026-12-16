@@ -65,6 +65,24 @@ export interface VideoIdea {
   generated_on_demand: boolean;
 }
 
+export type IdeaStatus = "new" | "saved" | "used" | "skipped";
+
+export interface ChannelIdea {
+  id: number;
+  batch_at: string;
+  kind: "long" | "short";
+  title: string;
+  hook: string | null;
+  angle: string | null;
+  outline: string[] | null;
+  why_now: string | null;
+  potential: number | null;
+  based_on: { trends?: string[]; story_ids?: string[] } | null;
+  status: IdeaStatus;
+  ai_model_used: string | null;
+  created_at: string;
+}
+
 export interface YouTubeTrend {
   id: number;
   video_id: string;
