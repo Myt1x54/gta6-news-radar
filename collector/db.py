@@ -278,21 +278,6 @@ def get_last_run_started(client, job: str) -> datetime | None:
     return _parse_ts(resp.data[0]["started_at"]) if resp.data else None
 
 
-def get_idea_stories(client, hours: int, limit: int) -> list[dict[str, Any]]:
-    """Top enriched stories from the last `hours`, best rank first."""
-    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
-    resp = (
-        client.table("stories")
-        .select("id,headline,summary,category,video_score,rank_score,source_count")
-        .not_.is_("ai_model_used", "null")
-        .gte("first_seen_at", cutoff)
-        .order("rank_score", desc=True)
-        .limit(limit)
-        .execute()
-    )
-    return resp.data
-
-
 def get_recent_idea_titles(client, limit: int = 30) -> list[str]:
     resp = (
         client.table("channel_ideas")

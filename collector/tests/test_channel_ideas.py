@@ -4,10 +4,10 @@ from datetime import datetime, timedelta, timezone
 import youtube_api
 from ai.ideas import build_ideas_prompt, parse_ideas
 from channel_ideas import (
-    assign_story_refs,
     ideas_to_rows,
     should_generate,
     split_by_format,
+    top_keywords,
 )
 
 NOW = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
@@ -92,33 +92,39 @@ def test_split_by_format():
     ]
 
 
-def test_split_prefers_gta6_titles():
+def test_split_prefers_gta_titles():
     rows = [
-        _v("GTA 5 parkour live", 30, 99999),
-        _v("GTA 6 leak short", 30, 100),
-        _v("GTA 6 price short", 30, 90),
-        _v("#gta6 vice city", 30, 80),
+        _v("Minecraft parkour live", 30, 99999),
+        _v("GTA 6 drift short", 30, 100),
+        _v("GTA 6 ragdoll short", 30, 90),
+        _v("#gta6 stunt jump", 30, 80),
     ]
     _, shorts = split_by_format(rows)
-    assert "GTA 5 parkour live" not in [v["title"] for v in shorts]
+    assert "Minecraft parkour live" not in [v["title"] for v in shorts]
+
+
+def test_top_keywords_counts_across_videos():
+    vids = [{"topic_keywords": ["drift", "challenge"]}, {"topic_keywords": ["drift"]}]
+    assert top_keywords(vids)[0] == "drift"
 
 
 # --- AI output ---------------------------------------------------------------
 IDEAS_JSON = {
     "long_form": [
         {
-            "title": "GTA 6's $400 Box: Everything Inside",
-            "hook": "Four hundred dollars, and no game.",
-            "angle": "value breakdown",
-            "outline": ["What's in it", "Price vs RDR2", "Verdict"],
-            "why_now": "Collector videos pull 30K views/hour",
-            "potential": 12,                 # clamped to 10
-            "trend_refs": ["collector edition"],
-            "story_refs": ["S1", "S9"],      # S9 doesn't exist -> dropped
+            "title": "GTA 6 Drift Challenge, But Every Crash Downgrades My Car",
+            "category": "Challenge",          # normalized to "challenge"
+            "hook": "One crash and I lose a part.",
+            "angle": "escalating stakes",
+            "outline": ["Rules", "First runs", "Downgrades", "Final run"],
+            "why_now": "Drift videos pull 30K views/hour",
+            "potential": 12,                  # clamped to 10
+            "trend_refs": ["drift challenge"],
         }
     ],
     "shorts": [
-        {"title": "No game in the $400 box?!", "outline": "one beat", "potential": "7"},
+        {"title": "Longest ragdoll fall in GTA 6?", "category": "made-up",
+         "outline": "one beat", "potential": "7"},
     ],
 }
 
@@ -126,33 +132,34 @@ IDEAS_JSON = {
 def test_parse_ideas_with_fences_and_coercion():
     batch = parse_ideas("```json\n" + json.dumps(IDEAS_JSON) + "\n```")
     assert batch.long_form[0].potential == 10
+    assert batch.long_form[0].category == "challenge"
+    assert batch.shorts[0].category == "other"   # unknown category falls back
     assert batch.shorts[0].outline == ["one beat"]
     assert batch.shorts[0].potential == 7
 
 
-def test_ideas_to_rows_maps_refs_and_kinds():
+def test_ideas_to_rows_kinds_and_category():
     batch = parse_ideas(json.dumps(IDEAS_JSON))
-    rows = ideas_to_rows(batch, NOW, "gemini:test", {"S1": "story-uuid-1"})
+    rows = ideas_to_rows(batch, NOW, "gemini:test")
     assert [r["kind"] for r in rows] == ["long", "short"]
-    assert rows[0]["based_on"]["story_ids"] == ["story-uuid-1"]
+    assert rows[0]["based_on"] == {"category": "challenge", "trends": ["drift challenge"]}
     assert rows[0]["status"] == "new"
     assert rows[0]["batch_at"] == NOW.isoformat()
 
 
-def test_build_prompt_contains_signals():
-    stories, ref_map = assign_story_refs([{"id": "u1", "headline": "Trailer 3 date leaked"}])
-    assert ref_map == {"S1": "u1"}
+def test_build_prompt_is_gameplay_not_news():
     system, user = build_ideas_prompt(
-        long_videos=[{"title": "GTA 6 Trailer 3 theory", "channel": "TGG", "views": 5, "view_velocity": 900}],
+        game="GTA 6",
+        long_videos=[{"title": "GTA 6 Drift Challenge", "channel": "X", "views": 5, "view_velocity": 900}],
         short_videos=[],
-        keywords=["trailer"],
-        stories=stories,
+        keywords=["drift"],
         recent_titles=["Old idea title"],
-        feedback=[{"status": "used", "kind": "short", "title": "Map short"}],
+        feedback=[{"status": "used", "kind": "short", "title": "Ragdoll short"}],
         n_long=6,
         n_short=8,
     )
     assert "exactly 6 long_form" in system and "8 shorts" in system
-    assert '"ref": "S1"' in user
-    assert "Old idea title" in user
-    assert "GTA 6 Trailer 3 theory" in user
+    assert "Never pitch news" in system
+    assert "GTA 6 GAMEPLAY" in system
+    assert "Old idea title" in user and "GTA 6 Drift Challenge" in user
+    assert "news" not in user.lower()

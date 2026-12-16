@@ -13,14 +13,12 @@ function Section({
   title,
   subtitle,
   ideas,
-  storyTitles,
   showKind = false,
 }: {
   id: string;
   title: string;
   subtitle: string;
   ideas: ChannelIdea[];
-  storyTitles: Record<string, string>;
   showKind?: boolean;
 }) {
   return (
@@ -36,7 +34,7 @@ function Section({
       ) : (
         <div className="flex flex-col gap-3">
           {ideas.map((idea) => (
-            <IdeaCard key={idea.id} idea={idea} storyTitles={storyTitles} showKind={showKind} />
+            <IdeaCard key={idea.id} idea={idea} showKind={showKind} />
           ))}
         </div>
       )}
@@ -84,18 +82,6 @@ export default async function IdeasPage() {
     .limit(1);
   const lastError = (lastRun?.[0]?.errors as { ai?: string } | null)?.ai;
 
-  // Headlines for the news stories ideas are based on
-  const storyIds = Array.from(
-    new Set([...batch, ...saved].flatMap((i) => i.based_on?.story_ids ?? [])),
-  );
-  const storyTitles: Record<string, string> = {};
-  if (storyIds.length) {
-    const { data } = await supabase.from("stories").select("id,headline").in("id", storyIds);
-    for (const s of (data ?? []) as { id: string; headline: string }[]) {
-      storyTitles[s.id] = s.headline;
-    }
-  }
-
   const longIdeas = batch.filter((i) => i.kind === "long");
   const shortIdeas = batch.filter((i) => i.kind === "short");
 
@@ -118,8 +104,9 @@ export default async function IdeasPage() {
           )}
         </div>
         <p className="mt-1 text-xs text-zinc-500">
-          Planned twice a day from what&apos;s trending on YouTube + today&apos;s top GTA 6
-          news. Save, mark used or skip ideas — it learns from your picks.
+          Gameplay video ideas — challenges, side activities, stunts and experiments — planned
+          twice a day from the GTA gameplay that&apos;s trending on YouTube. Save, mark used or
+          skip ideas; it learns from your picks.
         </p>
 
         {tableError ? (
@@ -159,14 +146,12 @@ export default async function IdeasPage() {
                   title="🎬 Long-form"
                   subtitle="8–15 min videos"
                   ideas={longIdeas}
-                  storyTitles={storyTitles}
                 />
                 <Section
                   id="shorts"
                   title="📱 Shorts"
                   subtitle="≤ 60 sec, vertical"
                   ideas={shortIdeas}
-                  storyTitles={storyTitles}
                 />
               </>
             )}
@@ -177,7 +162,6 @@ export default async function IdeasPage() {
                 title="★ Saved from earlier batches"
                 subtitle="kept until you mark them used"
                 ideas={saved}
-                storyTitles={storyTitles}
                 showKind
               />
             )}

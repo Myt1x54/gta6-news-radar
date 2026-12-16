@@ -157,6 +157,7 @@ RANK_RECOMPUTE_MAX_AGE_HOURS = 48  # re-rank stories younger than this each run
 # IDEAS_REFRESH_HOURS (11h -> at least twice a day), triggered from the collect
 # workflow. IDEAS_MIN_RETRY_MINUTES stops a failing run from re-spending YouTube
 # quota every 10 minutes.
+IDEAS_GAME = _env("IDEAS_GAME", "GTA 6")   # game the gameplay ideas are for
 IDEAS_REFRESH_HOURS = 11
 IDEAS_MIN_RETRY_MINUTES = 60
 IDEAS_LONG_COUNT = 6

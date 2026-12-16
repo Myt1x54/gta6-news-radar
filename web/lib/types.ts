@@ -77,7 +77,7 @@ export interface ChannelIdea {
   outline: string[] | null;
   why_now: string | null;
   potential: number | null;
-  based_on: { trends?: string[]; story_ids?: string[] } | null;
+  based_on: { category?: string; trends?: string[] } | null;
   status: IdeaStatus;
   ai_model_used: string | null;
   created_at: string;

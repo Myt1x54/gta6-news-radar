@@ -1,9 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { ChannelIdea, IdeaStatus } from "@/lib/types";
+
+const CATEGORY_LABEL: Record<string, string> = {
+  challenge: "🏁 Challenge",
+  side_activity: "🎯 Side activity",
+  stunt: "💥 Stunt",
+  experiment: "🧪 Experiment",
+  comparison: "📊 Comparison",
+  showcase: "🚗 Showcase",
+  roleplay: "🎭 Roleplay",
+  other: "🎮 Gameplay",
+};
 
 function potentialStyle(p: number): string {
   if (p >= 8) return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
@@ -19,11 +29,9 @@ const ACTIONS: { status: IdeaStatus; label: string; on: string }[] = [
 
 export default function IdeaCard({
   idea,
-  storyTitles,
   showKind = false,
 }: {
   idea: ChannelIdea;
-  storyTitles: Record<string, string>;
   showKind?: boolean;
 }) {
   const [status, setStatus] = useState<IdeaStatus>(idea.status);
@@ -33,7 +41,7 @@ export default function IdeaCard({
 
   const outline = idea.outline ?? [];
   const trends = idea.based_on?.trends ?? [];
-  const storyIds = (idea.based_on?.story_ids ?? []).filter((id) => storyTitles[id]);
+  const category = CATEGORY_LABEL[idea.based_on?.category ?? "other"] ?? CATEGORY_LABEL.other;
   const potential = idea.potential ?? 0;
 
   async function setTo(next: IdeaStatus) {
@@ -73,11 +81,16 @@ export default function IdeaCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {showKind && (
-            <span className="mb-1 inline-block rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
-              {idea.kind === "long" ? "Long-form" : "Short"}
+          <div className="mb-1 flex flex-wrap gap-1.5">
+            <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
+              {category}
             </span>
-          )}
+            {showKind && (
+              <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
+                {idea.kind === "long" ? "Long-form" : "Short"}
+              </span>
+            )}
+          </div>
           <h3 className="text-base font-semibold leading-snug text-zinc-100">{idea.title}</h3>
         </div>
         <span
@@ -123,17 +136,6 @@ export default function IdeaCard({
                 </span>
               ))}
             </div>
-          )}
-          {storyIds.length > 0 && (
-            <ul className="space-y-1 pt-1 text-xs">
-              {storyIds.map((id) => (
-                <li key={id}>
-                  <Link href={`/story/${id}`} className="text-zinc-400 hover:text-emerald-300">
-                    📰 {storyTitles[id]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           )}
         </div>
       )}
