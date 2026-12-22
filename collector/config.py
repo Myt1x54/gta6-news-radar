@@ -166,6 +166,15 @@ IDEAS_RETENTION_DAYS = 30     # unsaved ideas older than this are deleted
 SHORTS_MAX_SECONDS = 180      # YouTube Shorts can be up to 3 minutes
 LONG_MIN_SECONDS = 240
 
+# Secrets tab (secrets_sync.py): re-read the source sitemap once a day, fetch
+# only new/changed pages politely, AI-enrich a capped batch per run.
+SECRETS_SYNC_HOURS = 20
+SECRETS_MIN_ENRICH_GAP_MINUTES = 9   # backlog enrichment at most ~every collect run
+SECRETS_ENRICH_PER_RUN = 64
+SECRETS_ENRICH_BATCH = 8
+SECRETS_FETCH_DELAY_SECONDS = 1.0
+SECRETS_MAX_FETCH_PER_RUN = 150      # bulk loads beyond this happen over several runs
+
 # AI enrichment throughput (protects Gemini/Groq free quotas).
 AI_BATCH_SIZE = 6              # stories per AI call
 AI_MAX_STORIES_PER_RUN = 24    # cap enrichment per run; backfill spreads out

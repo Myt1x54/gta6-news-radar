@@ -261,6 +261,32 @@ Details of the original build below (news-specific bits superseded):
 - 12 new tests (test_channel_ideas) → 61 total. Dry run verified: 14 ideas via
   gemini-3.5-flash-lite from live YT + stories.
 
+**Secrets tab (2026-12-23) — BUILT, NOT YET LIVE.** Paranormal/scary events,
+easter eggs and secrets with location, requirements, map image and steps.
+- Data: everyeasteregg.com (robots/content-signals allow ai-input; sitemap of
+  ~496 `/egg/` pages, lastmod-driven refetch). Parser `collector/secrets_source.py`.
+  Their text is AI-rewritten (`collector/ai/secrets.py`), raw_* columns are AI
+  input only, never displayed.
+- `collector/secrets_sync.py`: sync (≤150 pages/run, 1 req/s; `synced` only when
+  backlog is 0) → kNN region fill for "unknown" areas (`region_inferred`, shown
+  as "≈", ~90% LOO accuracy) → enrich 64/run → `apply_curated` LAST every run.
+- `collector/data/secrets_curated.json`: our own research, wins over AI.
+  Paranormal flags + scare levels (0-3), disputes (verification=disputed + notes:
+  ghost-ship timing, La Llorona vs "White Lady", Belpoint safe 4242 vs 731997,
+  Pennywise lift/time, Gliding Man = rumour) and 12 standalone entries the
+  aggregator lacked (Karen/Lake Bonner killer, messages in a bottle, Christmas
+  house, John Wick Gauntlet, Cellerica jet, Selkie Hole, Deserted Home, drain
+  Kalaga, Rick Ross mansion, gnome village, Coil car trap, Liberty City postcard).
+  Gap check method: compare GTA Scoop's easter-egg index against cited sources.
+- Images: map crops (YANIS v18 community map, CC BY 4.0, credited) + YouTube
+  thumbnails. gtadb tiles are hotlink-blocked (403) — don't bypass.
+- Web: `/secrets` (4 views w/ counts, search, area/progress/sort, night-only,
+  URL-synced filters, found progress bar, Show 30 more) + `/secrets/[slug]`.
+  FoundToggle writes `user_status`. Nav: Feed | Ideas | Secrets | Trending | Settings.
+- Jobs: `secrets` job in collect.yml (gated, exits fast) + manual `secrets.yml`.
+- **ACTION NEEDED:** run `supabase/migrations/0003_secrets.sql`, then the first
+  load (scratchpad import or `python collector/secrets_sync.py --force`).
+
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,
 clustering AI tie-breaker, raise alert threshold once reddit+youtube signals mature.

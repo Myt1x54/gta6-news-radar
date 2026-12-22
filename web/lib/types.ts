@@ -65,6 +65,66 @@ export interface VideoIdea {
   generated_on_demand: boolean;
 }
 
+export type SecretStatus = "todo" | "found" | "skipped";
+export type Verification = "confirmed" | "single_source" | "disputed" | "rumour";
+
+export interface SecretRequirements {
+  time?: string | null;
+  chapter?: string | null;
+  character?: string | null;
+  alone?: boolean | null;
+  vehicle?: string | null;
+  weather?: string | null;
+  items?: string[];
+  other?: string[];
+}
+
+export interface SecretImage {
+  url: string;
+  kind: "map" | "photo";
+  alt?: string;
+  credit?: string;
+  credit_url?: string;
+  video_id?: string;
+}
+
+export interface SecretSource {
+  url: string;
+  site?: string;
+  title?: string;
+}
+
+/** Fields needed for the Secrets list (kept small: ~500 rows load at once). */
+export interface SecretListItem {
+  slug: string;
+  title: string;
+  category: string;
+  is_paranormal: boolean;
+  scare_level: number | null;
+  summary: string | null;
+  requirements: SecretRequirements | null;
+  region: string | null;
+  region_inferred: boolean;
+  place: string | null;
+  where_text: string | null;
+  images: SecretImage[] | null;
+  verification: Verification;
+  confirmed_count: number;
+  user_status: SecretStatus;
+  first_listed: string | null;
+}
+
+export interface Secret extends SecretListItem {
+  reward: string | null;
+  steps: string[] | null;
+  sources: SecretSource[] | null;
+  verification_notes: string | null;
+  map_x: number | null;
+  map_y: number | null;
+  source_url: string | null;
+  enriched_at: string | null;
+}
+
 export type IdeaStatus = "new" | "saved" | "used" | "skipped";
 
 export interface ChannelIdea {

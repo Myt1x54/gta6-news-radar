@@ -322,6 +322,91 @@ def delete_old_ideas(client, days: int) -> int:
     return len(resp.data or [])
 
 
+# ---------------------------------------------------------------------------
+# secrets (Secrets tab)
+# ---------------------------------------------------------------------------
+def get_secret_index(client) -> dict[str, dict[str, Any]]:
+    """slug -> {source_modified, origin, enriched_at} for every stored secret."""
+    out: dict[str, dict[str, Any]] = {}
+    start = 0
+    while True:
+        resp = (
+            client.table("secrets")
+            .select("slug,source_modified,origin,enriched_at")
+            .range(start, start + 999)
+            .execute()
+        )
+        for r in resp.data:
+            out[r["slug"]] = r
+        if len(resp.data) < 1000:
+            return out
+        start += 1000
+
+
+def upsert_secrets(client, rows: list[dict[str, Any]]) -> int:
+    """Insert/update by slug. Only the columns present in `rows` are written, so
+    user_status and curated overlays on other columns are kept."""
+    for i in range(0, len(rows), 100):
+        client.table("secrets").upsert(rows[i : i + 100], on_conflict="slug").execute()
+    return len(rows)
+
+
+def get_labelled_coords(client) -> list[tuple[float, float, str]]:
+    """(x, y, region) for entries whose region came from the source itself —
+    the reference points for inferring areas of unlabelled entries."""
+    resp = (
+        client.table("secrets")
+        .select("map_x,map_y,region")
+        .eq("region_inferred", False)
+        .not_.is_("region", "null")
+        .not_.is_("map_x", "null")
+        .limit(2000)
+        .execute()
+    )
+    return [(r["map_x"], r["map_y"], r["region"]) for r in resp.data]
+
+
+def get_unenriched_secrets(client, limit: int) -> list[dict[str, Any]]:
+    resp = (
+        client.table("secrets")
+        .select("slug,title,category,raw_what,raw_where,raw_how")
+        .is_("enriched_at", "null")
+        .eq("origin", "everyeasteregg")
+        .order("first_listed", desc=True)
+        .limit(limit)
+        .execute()
+    )
+    return resp.data
+
+
+def count_unenriched_secrets(client) -> int:
+    resp = (
+        client.table("secrets")
+        .select("id", count="exact")
+        .is_("enriched_at", "null")
+        .eq("origin", "everyeasteregg")
+        .execute()
+    )
+    return resp.count or 0
+
+
+def update_secret(client, slug: str, fields: dict[str, Any]) -> None:
+    client.table("secrets").update(fields).eq("slug", slug).execute()
+
+
+def get_secret_sources(client, slug: str) -> list[dict[str, Any]]:
+    resp = client.table("secrets").select("sources").eq("slug", slug).limit(1).execute()
+    return (resp.data[0].get("sources") or []) if resp.data else []
+
+
+def get_last_run(client, job: str, synced_only: bool = False) -> datetime | None:
+    q = client.table("runs").select("started_at").eq("job", job)
+    if synced_only:
+        q = q.filter("errors->>synced", "eq", "true")
+    resp = q.order("started_at", desc=True).limit(1).execute()
+    return _parse_ts(resp.data[0]["started_at"]) if resp.data else None
+
+
 def get_best_ideas_for(client, story_ids: list[str]) -> dict[str, dict[str, Any]]:
     """Return one representative video idea per story (first found)."""
     out: dict[str, dict[str, Any]] = {}

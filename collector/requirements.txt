@@ -3,6 +3,7 @@ feedparser==6.0.11        # RSS / Atom parsing
 httpx==0.27.2             # HTTP client (feeds, reddit json, apis)
 rapidfuzz==3.10.1         # fuzzy title matching for dedupe/clustering
 trafilatura==1.12.2       # article text extraction (only when no feed)
+beautifulsoup4==4.12.3    # parse easter-egg pages for the Secrets tab
 supabase==2.9.1           # Supabase Postgres + Auth client
 pydantic==2.9.2           # validate AI JSON output
 PyYAML==6.0.2             # read sources.yaml
