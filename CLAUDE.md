@@ -261,7 +261,7 @@ Details of the original build below (news-specific bits superseded):
 - 12 new tests (test_channel_ideas) → 61 total. Dry run verified: 14 ideas via
   gemini-3.5-flash-lite from live YT + stories.
 
-**Secrets tab (2026-12-23) — BUILT, NOT YET LIVE.** Paranormal/scary events,
+**Secrets tab (2026-12-23) — LIVE.** 508 rows loaded (496 aggregator + 12 curated). Paranormal/scary events,
 easter eggs and secrets with location, requirements, map image and steps.
 - Data: everyeasteregg.com (robots/content-signals allow ai-input; sitemap of
   ~496 `/egg/` pages, lastmod-driven refetch). Parser `collector/secrets_source.py`.
@@ -284,8 +284,10 @@ easter eggs and secrets with location, requirements, map image and steps.
   URL-synced filters, found progress bar, Show 30 more) + `/secrets/[slug]`.
   FoundToggle writes `user_status`. Nav: Feed | Ideas | Secrets | Trending | Settings.
 - Jobs: `secrets` job in collect.yml (gated, exits fast) + manual `secrets.yml`.
-- **ACTION NEEDED:** run `supabase/migrations/0003_secrets.sql`, then the first
-  load (scratchpad import or `python collector/secrets_sync.py --force`).
+- Migration 0003 run by user; first load done from a local page cache. AI
+  rewrite backfills 64/run via the collect cron (~1h to finish). Fixed a
+  pre-existing bug: groq SDK 0.11 rejects `max_completion_tokens` → use
+  `max_tokens` (also fixed the Ideas job's Groq fallback).
 
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,
