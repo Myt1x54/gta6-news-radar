@@ -45,7 +45,7 @@ def call_groq(
     client = Groq(api_key=GROQ_API_KEY)
     kwargs = {}
     if max_tokens:
-        kwargs["max_completion_tokens"] = max_tokens
+        kwargs["max_tokens"] = max_tokens  # groq SDK 0.11 has no max_completion_tokens
     resp = client.chat.completions.create(
         model=model,
         messages=[
