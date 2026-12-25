@@ -55,12 +55,9 @@ def run(apply: bool) -> int:
             if not apply:
                 continue
             if job == "secrets":
-                fields = None
-                for src in dup.get("sources") or []:
-                    f = merged_fields({**target, **(fields or {})}, src)
-                    if f:
-                        fields = {**(fields or {}), **f}
-                if fields:
+                fields = merged_fields(target, (dup.get("sources") or [{}])[0]) if dup.get("sources") else None
+                if fields:  # one site = one confirmation; keep its other links too
+                    fields["sources"] = merge_sources(fields["sources"], dup["sources"])
                     db.update_secret(client, target["slug"], fields)
             else:
                 db.update_glitch(client, target["slug"],

@@ -313,7 +313,14 @@ tricks, 4 bugs, 3 fakes/scams. All write-ups in our own words.
   auto-matched YouTube thumbnails were rejected (money-glitch videos are often
   clickbait/scams). Kotaku/games.gg/insider-gaming bot-block — not bypassed.
 
-**Second sources + warning emails (2026-12-25) — BUILT, awaiting migration 0005.**
+**Second sources + warning emails (2026-12-25) — LIVE.** First run: Scoop 60 of
+162 judged (cap 60/run, rest over the next daily syncs), tips 19, news 9.
+LESSON: title-only triage + "when unsure, null" let ~12 renamed duplicates in
+(Christine, Pet Sematary, Red Hulk...). Fixed: shortlist = title UNION full-text
+matches, AI sees `title | summary`, prompt expects duplicates. Cleaned with
+`recheck_discoveries.py` (manual `recheck.yml`, dry run unless apply=true):
+net +10 secrets (518), +2 news glitches (118). Triage is a bit non-deterministic
+— eyeball new `origin=gtascoop/news` rows occasionally.
 - `supabase/migrations/0005_second_sources.sql`: origin `gtascoop` (secrets),
   `news` (glitches), table `discovery_seen` (each candidate judged once:
   added / merged / rejected).
