@@ -33,19 +33,25 @@ class VerdictList(BaseModel):
 
 def build_prompt(thing: str, candidates: list[dict[str, Any]]) -> tuple[str, str]:
     system = f"""You de-duplicate a GTA 6 {thing} database.
-For each candidate you get its text and a short list of EXISTING entries (slug: title).
+For each candidate you get its text and a shortlist of EXISTING entries
+(slug: title | summary). Different sites name the same find differently, so a
+duplicate is MUCH more common than a genuinely new find.
 Decide:
 - on_topic: true only if the candidate describes a specific GTA 6 {thing}
   (not general news, reviews, listicles of many things, or a different game).
-- match: the slug of the existing entry that describes the SAME thing, else null.
-  Same thing = same event/place/method even if named differently. When unsure, null.
+- match: the slug of the existing entry about the SAME thing, else null.
+  Same thing = same character/vehicle/object/event/place/method, even if named
+  differently ("Christine killer car" = "Christine (Albany DriveShaft Devanity)",
+  "Mark the guards" = "Tag guards with binoculars"). Compare the distinctive
+  names, places and mechanics, not the wording. Only use null when no existing
+  entry is about it.
 - name: if on_topic and no match, a short clear name (max 8 words), else null.
 - summary: if on_topic and no match, ONE sentence in your own words using only facts
   in the candidate text, else null.
 Return JSON only: {{"verdicts": [{{"key": ..., "on_topic": ..., "match": ..., "name": ..., "summary": ...}}]}}"""
     parts = []
     for c in candidates:
-        existing = "\n".join(f"  - {slug}: {title}" for slug, title in c["near"])
+        existing = "\n".join(f"  - {slug}: {label}" for slug, label in c["near"])
         parts.append(f"### key: {c['key']}\n{c['text'][:1500]}\nEXISTING:\n{existing or '  (none)'}")
     return system, "\n\n".join(parts)
 
@@ -95,12 +101,28 @@ def triage(thing: str, candidates: list[dict[str, Any]]) -> tuple[dict[str, Verd
     raise RuntimeError(f"Dedupe triage failed on all providers: {last}")
 
 
-def nearest(text: str, existing: list[tuple[str, str]], k: int = 8) -> list[tuple[str, str]]:
-    """Top-k existing (slug, title) by fuzzy similarity, as the AI's shortlist."""
+def label(row: dict[str, Any]) -> str:
+    """'title | summary' for the AI shortlist (titles alone are too ambiguous)."""
+    summary = (row.get("summary") or "").strip()
+    return f"{row['title']} | {summary[:180]}" if summary else row["title"]
+
+
+def nearest(title: str, text: str, existing: list[tuple[str, str]], k: int = 10) -> list[tuple[str, str]]:
+    """Shortlist of existing (slug, label): best title matches UNION best
+    full-text matches, so a renamed find still lands on the list."""
     from rapidfuzz import fuzz, process
 
     if not existing:
         return []
-    titles = [t for _, t in existing]
-    hits = process.extract(text, titles, scorer=fuzz.token_set_ratio, limit=k)
-    return [existing[i] for _, _, i in hits]
+    titles = [lbl.split(" | ")[0].lower() for _, lbl in existing]
+    labels = [lbl.lower() for _, lbl in existing]
+    picks: list[int] = []
+    for query, choices, scorer in (
+        (title.lower(), titles, fuzz.token_set_ratio),
+        (f"{title} {text}".lower()[:600], labels, fuzz.token_set_ratio),
+        (title.lower(), labels, fuzz.partial_token_set_ratio),
+    ):
+        for _, _, i in process.extract(query, choices, scorer=scorer, limit=k):
+            if i not in picks:
+                picks.append(i)
+    return [existing[i] for i in picks[: k * 2]]

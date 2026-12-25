@@ -316,9 +316,9 @@ def discover_scoop(client, http, now: datetime, use_ai: bool) -> dict[str, Any]:
     todo = [c for c in cands if c["key"] not in seen][:SCOOP_MAX_PER_RUN]
     if not todo:
         return stats
-    rows = db.get_titles(client, "secrets", "slug,title,sources,confirmed_count,verification")
+    rows = db.get_titles(client, "secrets", "slug,title,summary,sources,confirmed_count,verification")
     by_slug = {r["slug"]: r for r in rows}
-    existing = [(r["slug"], r["title"]) for r in rows]
+    existing = [(r["slug"], dedupe.label(r)) for r in rows]
     verdicts, stats["calls"], err = discovery.triage_all(
         "easter egg, secret or hidden event", todo, existing, dedupe.triage, dedupe.nearest
     )

@@ -120,7 +120,7 @@ def triage_all(
     candidates: list[dict[str, Any]],
     existing: list[tuple[str, str]],
     triage: Callable[[str, list[dict[str, Any]]], tuple[dict, int]],
-    nearest: Callable[[str, list[tuple[str, str]]], list[tuple[str, str]]],
+    nearest: Callable[[str, str, list[tuple[str, str]]], list[tuple[str, str]]],
 ) -> tuple[dict[str, Any], int, str | None]:
     """Run AI triage in batches. Stops at the first failing batch (the rest are
     retried next run because they are not recorded as seen)."""
@@ -128,7 +128,7 @@ def triage_all(
     calls = 0
     for i in range(0, len(candidates), TRIAGE_BATCH):
         batch = [
-            {"key": c["key"], "text": f"{c['title']}. {c['text']}", "near": nearest(c["title"], existing)}
+            {"key": c["key"], "text": f"{c['title']}. {c['text']}", "near": nearest(c["title"], c["text"], existing)}
             for c in candidates[i : i + TRIAGE_BATCH]
         ]
         try:

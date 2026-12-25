@@ -212,7 +212,7 @@ def tip_row(c: dict[str, Any], v: Any, slug: str, today: str) -> dict[str, Any]:
 
 
 def _discover(client, job_thing: str, cands: list[dict[str, Any]], pool: list[dict[str, Any]],
-              make_row, now: datetime) -> dict[str, Any]:
+              make_row, now: datetime, slug_prefix: str = "") -> dict[str, Any]:
     """Shared triage: match -> add source, new -> make_row, else reject."""
     stats: dict[str, Any] = {"listed": len(cands), "added": 0, "merged": 0, "rejected": 0, "calls": 0}
     seen = db.get_seen_keys(client, "glitches")
@@ -220,7 +220,7 @@ def _discover(client, job_thing: str, cands: list[dict[str, Any]], pool: list[di
     if not todo:
         return stats
     by_slug = {r["slug"]: r for r in pool}
-    existing = [(r["slug"], r["title"]) for r in pool]
+    existing = [(r["slug"], dedupe.label(r)) for r in pool]
     verdicts, stats["calls"], err = discovery.triage_all(job_thing, todo, existing, dedupe.triage, dedupe.nearest)
     if err:
         stats["ai"] = err
@@ -238,7 +238,7 @@ def _discover(client, job_thing: str, cands: list[dict[str, Any]], pool: list[di
             stats["merged"] += 1
             seen_rows.append({"key": c["key"], "job": "glitches", "decision": "merged", "target_slug": v.match, "title": c["title"]})
         elif v.on_topic:
-            slug = slugify(v.name or c["title"])
+            slug = f"{slug_prefix}{slugify(v.name or c['title'])}"[:90]
             while slug in index:
                 slug = f"{slug}-2"[:90]
             row = make_row(c, v, slug, today, now_iso)
@@ -261,16 +261,16 @@ def discover_tips(client, http: httpx.Client, now: datetime, use_ai: bool) -> di
     cands = discovery.parse_tips(resp.text)
     if not cands or not use_ai:
         return {"listed": len(cands)}
-    pool = [r for r in db.get_titles(client, "glitches", "slug,title,kind") if r["kind"] == "trick"]
-    return _discover(client, "gameplay trick or tip", cands[:TIPS_MAX_PER_RUN * 3], pool,
-                     lambda c, v, slug, today, _now: tip_row(c, v, f"trick-{slug}"[:90], today), now)
+    pool = [r for r in db.get_titles(client, "glitches", "slug,title,summary,kind") if r["kind"] == "trick"]
+    return _discover(client, "gameplay trick or tip", cands[:TIPS_MAX_PER_RUN], pool,
+                     lambda c, v, slug, today, _now: tip_row(c, v, slug, today), now, slug_prefix="trick-")
 
 
 def discover_news(client, now: datetime, use_ai: bool) -> dict[str, Any]:
     cands = discovery.glitch_headlines(db.get_recent_articles(client, NEWS_DAYS))[:NEWS_MAX_PER_RUN]
     if not cands or not use_ai:
         return {"listed": len(cands)}
-    pool = [r for r in db.get_titles(client, "glitches", "slug,title,kind") if r["kind"] in ("glitch", "bug", "fake")]
+    pool = [r for r in db.get_titles(client, "glitches", "slug,title,summary,kind") if r["kind"] in ("glitch", "bug", "fake")]
     return _discover(client, "glitch, exploit or bug (one specific one, not a list)", cands, pool, news_row, now)
 
 
