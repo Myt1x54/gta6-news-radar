@@ -407,6 +407,40 @@ def get_last_run(client, job: str, synced_only: bool = False) -> datetime | None
     return _parse_ts(resp.data[0]["started_at"]) if resp.data else None
 
 
+# ---------------------------------------------------------------------------
+# glitches
+# ---------------------------------------------------------------------------
+GLITCH_INDEX_COLUMNS = "slug,source_key,status,kind,sources,enriched_at,origin"
+
+
+def get_glitch_index(client) -> dict[str, dict[str, Any]]:
+    """slug -> a few columns, for diffing against the tracker/curated file."""
+    resp = client.table("glitches").select(GLITCH_INDEX_COLUMNS).limit(5000).execute()
+    return {r["slug"]: r for r in resp.data or []}
+
+
+def upsert_glitches(client, rows: list[dict[str, Any]]) -> None:
+    for i in range(0, len(rows), 100):
+        client.table("glitches").upsert(rows[i : i + 100], on_conflict="slug").execute()
+
+
+def update_glitch(client, slug: str, fields: dict[str, Any]) -> None:
+    fields = {**fields, "updated_at": _now_iso()}
+    client.table("glitches").update(fields).eq("slug", slug).execute()
+
+
+def get_unenriched_glitches(client, limit: int) -> list[dict[str, Any]]:
+    resp = (
+        client.table("glitches")
+        .select("slug,source_key,raw_text")
+        .eq("origin", "tracker")
+        .is_("enriched_at", "null")
+        .limit(limit)
+        .execute()
+    )
+    return resp.data or []
+
+
 def get_best_ideas_for(client, story_ids: list[str]) -> dict[str, dict[str, Any]]:
     """Return one representative video idea per story (first found)."""
     out: dict[str, dict[str, Any]] = {}

@@ -289,6 +289,30 @@ easter eggs and secrets with location, requirements, map image and steps.
   pre-existing bug: groq SDK 0.11 rejects `max_completion_tokens` → use
   `max_tokens` (also fixed the Ideas job's Groq fallback).
 
+**Glitches & Tricks tab (2026-12-25) — BUILT, awaiting migration 0004.**
+116 entries: 18 glitches (works/reported/patched), 61 official cheats, 30
+tricks, 4 bugs, 3 fakes/scams. All write-ups in our own words.
+- `collector/data/glitches_curated.json` — the content. Cheats parsed from GTA
+  Scoop and cross-checked: all 61 D-pad codes match LeoniHub exactly.
+- Status source: LeoniHub tracker (leonihub.com/en/glitches/, robots allows).
+  `collector/glitches_source.py` parses `main section[id] article[id]` (h3,
+  .status-badge, dl State/Effect/You need, `#src-N` refs). Article id =
+  our `source_key`. Once a row has a source_key, the TRACKER owns
+  status/status_note/last_tested/confidence (curated file can't override).
+- `collector/glitches_sync.py` (gate 20h): apply curated → sync tracker (status
+  changes set status_changed_at; unknown items inserted as origin=tracker) →
+  AI write-up for new ones (`collector/ai/glitches.py`, 16/run).
+- Runs as a 2nd step of the `secrets` job in collect.yml (`if: !cancelled()`),
+  manual `glitches.yml`. Migration `0004_glitches.sql` (kind, status, code...).
+- Web: `/glitches` (views Working | Cheats | Tricks | Patched/fake/bugs | All,
+  colour+icon+text status, D-pad arrow keys for codes, save-first banner,
+  type/progress/sort filters, URL-synced) + `/glitches/[slug]` (status panel,
+  code, effect, needs, steps, warning, sources). `FoundToggle` generalised
+  (table/onValue/labels). Nav: Feed | Ideas | Secrets | Glitches | Trending | Settings.
+- No images: glitches aren't location-based and no licensed media exists;
+  auto-matched YouTube thumbnails were rejected (money-glitch videos are often
+  clickbait/scams). Kotaku/games.gg/insider-gaming bot-block — not bypassed.
+
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,
 clustering AI tie-breaker, raise alert threshold once reddit+youtube signals mature.

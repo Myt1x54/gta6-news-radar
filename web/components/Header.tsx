@@ -18,6 +18,7 @@ export default function Header() {
             <Link href="/" className="hover:text-zinc-100">Feed</Link>
             <Link href="/ideas" className="hover:text-zinc-100">Ideas</Link>
             <Link href="/secrets" className="hover:text-zinc-100">Secrets</Link>
+            <Link href="/glitches" className="hover:text-zinc-100">Glitches</Link>
             <Link href="/trending" className="hover:text-zinc-100">Trending</Link>
             <Link href="/settings" className="hover:text-zinc-100">Settings</Link>
           </nav>

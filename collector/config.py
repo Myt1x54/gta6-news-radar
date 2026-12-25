@@ -195,3 +195,7 @@ MAX_ALERTS_PER_HOUR = 5        # bundle extras into one email
 QUIET_HOURS_START = 1          # 01:00 PKT
 QUIET_HOURS_END = 8            # 08:00 PKT
 DIGEST_TOP_N = 5               # stories in the daily digest
+
+# --- Glitches & Tricks tab ---
+GLITCHES_SYNC_HOURS = 20             # check the glitch tracker about once a day
+GLITCHES_ENRICH_PER_RUN = 16         # AI write-ups for newly tracked glitches

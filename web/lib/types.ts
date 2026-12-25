@@ -164,3 +164,38 @@ export interface Article {
   reddit_score: number | null;
   reddit_comments: number | null;
 }
+
+// ---- Glitches & Tricks tab ----
+export type GlitchKind = "glitch" | "cheat" | "trick" | "bug" | "fake";
+export type GlitchStatus = "works" | "reported" | "patched" | "fake" | "bug_fixed" | "bug_open" | "official";
+export type GlitchConfidence = "several" | "single" | "official" | "disputed" | "contradicted";
+export type GlitchUserStatus = "todo" | "tried" | "skipped";
+
+export interface GlitchListItem {
+  slug: string;
+  kind: GlitchKind;
+  category: string;
+  title: string;
+  summary: string | null;
+  effect: string | null;
+  code: string | null;
+  requirements: SecretRequirements | null;
+  status: GlitchStatus;
+  status_note: string | null;
+  last_tested: string | null;
+  status_changed_at: string | null;
+  confidence: GlitchConfidence;
+  place: string | null;
+  user_status: GlitchUserStatus;
+  first_listed: string | null;
+}
+
+export interface Glitch extends GlitchListItem {
+  steps: string[];
+  warning: string | null;
+  unlock: string | null;
+  notes: string | null;
+  sources: SecretSource[];
+  enriched_at: string | null;
+  origin: "curated" | "tracker";
+}

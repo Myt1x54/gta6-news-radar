@@ -1,0 +1,5701 @@
+{
+ "entries": [
+  {
+   "slug": "stash-bag-ladder-duplication",
+   "source_key": "ladder",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Stash Bag Duplication on a Ladder",
+   "summary": "Drop and re-grab a full stash bag right as you start climbing a ladder and its value doubles. Repeat to stack it up.",
+   "effect": "Doubles a stash bag each climb (one test turned $14,400 into $172,000)",
+   "steps": [
+    "Fill a stash bag with loot (the Southside Trap House drugs are a common pick).",
+    "Go to a tall ladder; the tower behind Crosstown Cutz in northern Vice City has a buyer nearby.",
+    "Stand just left of the ladder with your right shoulder against it.",
+    "Hold L1 / LB, switch to items with R1 / RB, pick the bag and hold Circle / B to drop it.",
+    "Tilt the camera down until the pick-up prompt appears, grab the bag with Triangle / Y and immediately push into the ladder so you start climbing while it swings onto your back.",
+    "Climb down, repeat, then sell to a fence (Tyrone buys drugs)."
+   ],
+   "warning": "Check the value after every climb and stop below about $300,000: past that it has been seen to drop back to around $180,000. Save manually first.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [
+     "A filled stash bag",
+     "A tall ladder"
+    ],
+    "other": []
+   },
+   "place": "Any tall ladder (e.g. behind Crosstown Cutz, Vice City)",
+   "notes": null,
+   "status": "works",
+   "status_note": "Works — tested by GamesRadar on 12/21/2026",
+   "last_tested": "2026-12-21",
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-money-glitch/",
+     "title": "GamesRadar+ — Three money glitches retested: ladder, bag handover, drone race (Will Sawyer)"
+    },
+    {
+     "url": "https://www.vice.com/en/article/gta-6-new-money-glitch-ladder/",
+     "title": "VICE — The ladder money glitch, step by step"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "stash-bag-partner-handover",
+   "source_key": "handover",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Bag Handover Duplication (Partner)",
+   "summary": "Hand a stash bag to your partner twice in quick succession while ducking into cover and it doubles.",
+   "effect": "Doubles a stash bag",
+   "steps": [
+    "One character carries the bag, the other carries nothing. Stand a few steps from a low wall or a car.",
+    "Hold Right on the D-pad and press Circle / B to hand the bag over.",
+    "Let go of Right straight away and press R1 / RB twice so your character runs into cover.",
+    "While the bag is still changing hands, hold Right again and hand it over a second time.",
+    "Switch characters: the bag's value has doubled."
+   ],
+   "warning": "Timing is strict: no second prompt means you were too slow. Gains level off after a while and some players were paid less than the displayed value.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": null,
+    "weather": null,
+    "items": [
+     "A filled stash bag"
+    ],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "works",
+   "status_note": "Works — tested by GamesRadar on 12/21/2026",
+   "last_tested": "2026-12-21",
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-money-glitch/",
+     "title": "GamesRadar+ — Three money glitches retested: ladder, bag handover, drone race (Will Sawyer)"
+    },
+    {
+     "url": "https://comicbook.com/gaming/feature/gta-6-players-find-new-money-glitch-after-patch-its-just-as-good-as-before/",
+     "title": "ComicBook.com — New money glitch after the patch: the bag handover"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "cottonmouth-lake-refilling-trunk",
+   "source_key": "cottonmouth-car",
+   "kind": "glitch",
+   "category": "money",
+   "title": "The Refilling Car Trunk (Cottonmouth Lake)",
+   "summary": "A rusted wreck in the swamp by Cottonmouth Lake restocks its trunk while you ferry bricks to your van.",
+   "effect": "About $3,600 per trip (three $1,200 bricks)",
+   "steps": [
+    "Bring both characters and a van registered to you. Park about 60 m (200 ft) from the rusted wreck in the swamp beside Cottonmouth Lake; your partner waits in the van.",
+    "Walk to the wreck (use Focus to spot alligators) and take the three bricks from its trunk.",
+    "Carry them to the van, walk back: the trunk is full again.",
+    "Repeat as often as you can carry, then sell to Tyrone."
+   ],
+   "warning": "Players say it stops refilling once you leave the area for good, so do all your trips in one visit.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": "A registered van",
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Swamp next to Cottonmouth Lake",
+   "notes": null,
+   "status": "works",
+   "status_note": "Works according to several outlets",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://comicbook.com/gaming/news/gta-6-players-found-a-new-infinite-spawn-money-glitch-where-to-go-how-to-do-it/",
+     "title": "ComicBook.com — New infinite spawn money glitch (Chris Hinton)"
+    },
+    {
+     "url": "https://www.notebookcheck.net/GTA-6-Rockstar-patches-money-glitch-players-immediately-find-two-new-ones.1480578.0.html",
+     "title": "Notebookcheck — Rockstar patches a money glitch, players find two new ones (Marius Müller)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "manure-sprayer-shop-clear",
+   "source_key": "manure",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Clear a Shop with the Manure Sprayer",
+   "summary": "Hose a shop's door with a tractor's manure sprayer and everyone inside flees, leaving it empty to rob.",
+   "effect": "An empty store to rob (police come, but can't identify you)",
+   "steps": [
+    "Go to the farm north of Belville: two tractors and two manure tanks sit in its north-east corner (no key needed, even in Chapter 1).",
+    "Reverse a tractor into a tank until 'Unhook' appears.",
+    "Drive to the shop. Hold L1 / LB, choose the manure sprayer with the right stick and spray the door with R1 / RB.",
+    "Go in once everyone has run out, shoot the cameras, switch off the alarm and destroy the footage in the back office."
+   ],
+   "warning": "Spraying passers-by gives you a wanted star.",
+   "requirements": {
+    "time": null,
+    "chapter": "Chapter 1+",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Farm north of Belville",
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported by one outlet on 12/16/2026, not verified",
+   "last_tested": "2026-12-16",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.gtabase.com/gta-6/articles/where-to-get-manure-truck-sprayer-in-gta-6",
+     "title": "GTABase — The manure sprayer and the robbery exploit (Alan Sahbegovic)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "sinfrontera-bank-tailgate-entry",
+   "source_key": "sinfrontera",
+   "kind": "glitch",
+   "category": "access",
+   "title": "Get Back into Sinfrontera National Bank",
+   "summary": "Pin Jason in a truck's tailgate against the bank's glass side doors and he ends up inside a bank that normally locks for good after Chapter 3.",
+   "effect": "Access to an empty bank (about $10,000 per safe reported; the vault stays shut)",
+   "steps": [
+    "Bring both characters and a truck with no winch or tow hook to the bank's side doors in Tequesta.",
+    "Reverse towards the glass, leaving a small gap. Put Jason in the gap and open the tailgate so it pins him.",
+    "Switch to Lucia at the wheel and reverse.",
+    "Switch back to Jason: he should now be able to open the door from inside."
+   ],
+   "warning": "Use the Snap Gun for inner doors; split up and switch characters to get Jason back out.",
+   "requirements": {
+    "time": null,
+    "chapter": "After Chapter 3",
+    "character": "both",
+    "alone": false,
+    "vehicle": "Truck without winch or tow hook",
+    "weather": null,
+    "items": [
+     "Snap Gun"
+    ],
+    "other": []
+   },
+   "place": "Sinfrontera National Bank, Tequesta",
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported by one outlet on 12/21/2026, not verified",
+   "last_tested": "2026-12-21",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/21/gta-6-rob-sinfrontera-national-bank-using-glitch/",
+     "title": "Power Up Gaming — Getting into Sinfrontera National Bank"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "port-gellhorn-church-pickups-loot",
+   "source_key": "gellhorn-pickups",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Respawning Loot Cases at the Port Gellhorn Church",
+   "summary": "Pickup trucks parked by the Port Gellhorn Center of Praise & Purpose sometimes carry a loot case that comes back.",
+   "effect": "Repeatable loot cases",
+   "steps": [
+    "Check the beds of the pickups parked next to the church and take any loot case.",
+    "Drive out of sight and come back; if the beds are empty, save and reload."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Center of Praise & Purpose, Port Gellhorn",
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported by one outlet on 12/16/2026, not verified",
+   "last_tested": "2026-12-16",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.notebookcheck.net/GTA-6-Rockstar-patches-money-glitch-players-immediately-find-two-new-ones.1480578.0.html",
+     "title": "Notebookcheck — Rockstar patches a money glitch, players find two new ones (Marius Müller)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "drone-race-god-mode",
+   "source_key": "god-mode",
+   "kind": "glitch",
+   "category": "invincibility",
+   "title": "God Mode via a Drone Race",
+   "summary": "Interrupt the start of a Top Fun Drones race at the wrong moment and you become invincible and invisible to the police.",
+   "effect": "Invincibility; the police are never called",
+   "steps": [
+    "Go to a Top Fun Drones van (the one east of Watson Bay leaves the most time; western Balsero also worked) and pay the $250 entry at the QR code on its side.",
+    "Annoy the operator by knocking the tablet out of their hands, without fighting, then run to the side of the van.",
+    "Start any race just before they hit you, so your character is interrupted while taking the drone.",
+    "Open the weapon wheel: if it no longer appears, it worked. If not, wait for the operator to calm down and retry."
+   ],
+   "warning": "While it's active you lose the phone, weapon wheel, missions and fences. To end it, repair any car at a gas station; the drone race starts and you quit it with Circle / B.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [
+     "$250 race entry"
+    ],
+    "other": []
+   },
+   "place": "Top Fun Drones vans (east of Watson Bay, western Balsero)",
+   "notes": null,
+   "status": "works",
+   "status_note": "Works — tested by GamesRadar on 12/21/2026",
+   "last_tested": "2026-12-21",
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-money-glitch/",
+     "title": "GamesRadar+ — Three money glitches retested: ladder, bag handover, drone race (Will Sawyer)"
+    },
+    {
+     "url": "https://www.gtabase.com/gta-6/articles/how-to-do-the-god-mode-glitch-in-gta-6",
+     "title": "GTABase — How to do the god mode glitch (Alan Sahbegovic)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "quick-buck-relationship-boost",
+   "source_key": "relationship",
+   "kind": "glitch",
+   "category": "relationship",
+   "title": "Max Relationship Loop (Quick Buck, La Perle)",
+   "summary": "Finishing a robbery at the Quick Buck back room and walking in and out again awards a relationship heart each time.",
+   "effect": "Jason & Lucia's relationship to the top level ('Hot Together') in minutes",
+   "steps": [
+    "With both characters, pick the lock of the back door of the Quick Buck loan shop in La Perle.",
+    "Knock out the guard, shoot the camera with a silenced pistol and switch off the alarm.",
+    "Empty the safe and leave by the same door: a heart appears.",
+    "Walk back in and out again; a new heart appears each time."
+   ],
+   "warning": "If it stalls at level 3, switch characters and rob the shop again. Still reported working after the 8 December update.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": null,
+    "weather": null,
+    "items": [
+     "Silenced pistol",
+     "Lockpick"
+    ],
+    "other": []
+   },
+   "place": "Quick Buck, La Perle",
+   "notes": null,
+   "status": "works",
+   "status_note": "Works according to several outlets",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.vice.com/en/article/gta-6-relationship-glitch/",
+     "title": "VICE — The Quick Buck relationship glitch"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/12/gta-6-glitch-max-out-jason-and-lucias-relationship/",
+     "title": "Power Up Gaming — The relationship glitch after the patch (Khizar Mundia)"
+    },
+    {
+     "url": "https://www.dexerto.fr/gta/astuce-gta-6-permet-maximiser-relation-jason-lucia-en-quelques-minutes-1667738/",
+     "title": "Dexerto France — La relation au maximum en quelques minutes (Ludovic Quinson)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "moses-tank-registration",
+   "source_key": "tank",
+   "kind": "glitch",
+   "category": "vehicles",
+   "title": "Register a Tank at Moses' Garage",
+   "summary": "Use your free first registration to sneak a military vehicle into Moses' garage and keep it as a registered car.",
+   "effect": "A registered, resprayed Hauners Ridgway tank (other military vehicles reported too)",
+   "steps": [
+    "In Chapter 2, when Moses offers your first registration free, say you'll bring another vehicle.",
+    "Fetch the Hauners Ridgway from President Russo's second bunker and leave it outside the garage.",
+    "Drive up in an ordinary car with no tracker so the shutter opens, and push the pile of tyres under it.",
+    "Drive the car away: the shutter stays half open. Return in the Ridgway and push against it until the scene starts."
+   ],
+   "warning": "Only works with that one free registration. At other times you can get stuck in the garage. Save first.",
+   "requirements": {
+    "time": null,
+    "chapter": "Chapter 2 (free registration unused)",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Moses' garage, Port Gellhorn",
+   "notes": null,
+   "status": "works",
+   "status_note": "Works according to several outlets",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.dexerto.com/gta/gta-6-glitch-lets-players-register-a-tank-and-they-can-even-customize-it-3437273/",
+     "title": "Dexerto — A glitch to register a tank (Cande Maldonado)"
+    },
+    {
+     "url": "https://playday.one/2026/12/21/gta-6-tank-registration-glitch/",
+     "title": "DayOne — Register and customise a tank, steps and limits"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "ten-slot-trunk-any-car",
+   "source_key": "trunk",
+   "kind": "glitch",
+   "category": "vehicles",
+   "title": "Ten Trunk Slots in Any Car",
+   "summary": "Rapid character switching can swap one of your parked cars into a van's registration, giving it the van's ten trunk slots.",
+   "effect": "A car with a 10-slot trunk (sports cars normally hold 2 bags)",
+   "steps": [
+    "Park two unregistered cars without trackers in the spaces outside your house.",
+    "Register two ten-slot vans, one as Jason and one as Lucia.",
+    "Send the two characters far apart, each standing beside their van.",
+    "Switch back and forth repeatedly until one parked car replaces a van, keeping its ten slots."
+   ],
+   "warning": "You can't choose which car gets converted. Only one player's video so far.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported since 12/16/2026, all from the same player’s video",
+   "last_tested": "2026-12-16",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://comicbook.com/gaming/feature/gta-6-trunk-storage-glitch-gives-any-car-10-slots/",
+     "title": "ComicBook.com — The trunk storage glitch"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/16/gta-6-glitch-gives-any-car-10-trunk-slots/",
+     "title": "Power Up Gaming — Ten trunk slots in any car"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "gas-station-keyless-start",
+   "source_key": "pump",
+   "kind": "glitch",
+   "category": "vehicles",
+   "title": "Start a Keyless Car at a Gas Pump",
+   "summary": "A slightly damaged car that needs the Key Cloner can be started by using the pump's Repair option.",
+   "effect": "Drive a keyless car without the Key Cloner",
+   "steps": [
+    "Bring a slightly damaged keyless car to a pump with a forklift, tow truck or winch pickup.",
+    "Move your truck away, break the car's window, get in and out.",
+    "Open the pump services and choose Repair: you end up at the wheel with the engine running."
+   ],
+   "warning": "Some models don't work.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": "Forklift, tow truck or winch pickup",
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Any gas station",
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported by one outlet on 12/18/2026, not verified",
+   "last_tested": "2026-12-18",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/18/gta-6-gas-station-repair-glitch/",
+     "title": "Power Up Gaming — Starting a locked car at a gas station"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "bluegrass-weapons-warehouse",
+   "source_key": "warehouse",
+   "kind": "glitch",
+   "category": "weapons",
+   "title": "Locked Weapons Warehouse (Bluegrass)",
+   "summary": "Character-switch spam against a sliding gate opens a hangar full of weapons, including a rifle normally locked behind 42 gold medals.",
+   "effect": "Armor, grenades, SMGs and rifles including the Hillinger M306 TMR (stock reportedly returns daily)",
+   "steps": [
+    "Go to the building site under the railway bridge in Bluegrass.",
+    "Press one character against the hangar's sliding gate.",
+    "Switch characters repeatedly (Right on the D-pad + R1 / RB) until the gate slides open."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Building site under the railway bridge, Bluegrass",
+   "notes": null,
+   "status": "reported",
+   "status_note": "Reported by one outlet on 12/19/2026, not verified",
+   "last_tested": "2026-12-19",
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/19/gta-6-glitch-enter-warehouse-full-of-weapons/",
+     "title": "Power Up Gaming — The weapons warehouse in Bluegrass"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "crouch-stash-bag-duplication",
+   "source_key": "stash-bag-dupe",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Crouch Drop Stash Bag Duplication",
+   "summary": "The original money glitch: dropping and picking up a stash bag while crouched doubled it every time.",
+   "effect": "Doubled a stash bag (no longer works)",
+   "steps": [],
+   "warning": "Patched quietly by update 01.003.001 (8 December) even though the notes don't mention it. Use the ladder or handover methods instead.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "patched",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://space4games.com/en/games-en/gta-6-patch-notes-updates/",
+     "title": "Space4Games — Patch notes and retested exploits"
+    },
+    {
+     "url": "https://www.notebookcheck.net/GTA-6-Rockstar-patches-money-glitch-players-immediately-find-two-new-ones.1480578.0.html",
+     "title": "Notebookcheck — Rockstar patches a money glitch, players find two new ones (Marius Müller)"
+    },
+    {
+     "url": "https://comicbook.com/gaming/feature/gta-6-players-find-new-money-glitch-after-patch-its-just-as-good-as-before/",
+     "title": "ComicBook.com — New money glitch after the patch: the bag handover"
+    },
+    {
+     "url": "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/",
+     "title": "Insider Gaming — Does the GTA 6 money glitch still work? (tested after the 30/11 update)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "teddy-bear-factory-respawn",
+   "source_key": "apollo-warehouse",
+   "kind": "glitch",
+   "category": "money",
+   "title": "Teddy Bear Factory Loot Respawn (Apollo Aggregates)",
+   "summary": "Saving and reloading made the loot at the Apollo Aggregates red barn come back while the bags in your car stayed.",
+   "effect": "Repeat runs of about $10,000+ (no longer works)",
+   "steps": [],
+   "warning": "Fixed by update 01.003.001. The building is still worth one visit: about $20,000 with no guards.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": "Apollo Aggregates, east of Hamlet",
+   "notes": null,
+   "status": "patched",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://space4games.com/en/games-en/gta-6-patch-notes-updates/",
+     "title": "Space4Games — Patch notes and retested exploits"
+    },
+    {
+     "url": "https://www.ibtimes.co.uk/gta-6-patch-chapter-3-softlock-red-barn-exploit-1834362",
+     "title": "IBTimes UK — GTA 6’s first patch: Jason softlock and red-barn money exploit remain"
+    },
+    {
+     "url": "https://gamerant.com/gta-6-update-1-003-patch-notes/",
+     "title": "Game Rant — GTA 6 update made changes not mentioned in the patch notes"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "thrax-garage-phone-clip",
+   "source_key": "thrax-clip",
+   "kind": "glitch",
+   "category": "vehicles",
+   "title": "Andrew Node's Thrax Without the Quest",
+   "summary": "A phone-camera clip let you slide through Andrew Node's garage door and take the Truffade Thrax early.",
+   "effect": "Free Thrax supercar (no longer works)",
+   "steps": [],
+   "warning": "Fixed by update 01.003.001. The normal quest, 'No Flusher', gives the same car in about 20 minutes.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "patched",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/09/rockstar-quietly-patched-multiple-gta-6-glitches/",
+     "title": "Power Up Gaming — Glitches closed by the 8 December update"
+    },
+    {
+     "url": "https://insider-gaming.com/how-to-get-the-fastest-car-in-gta-6/",
+     "title": "Insider Gaming — How to get the fastest car in GTA 6 for free (garage glitch)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "first-person-camera-glitch",
+   "source_key": "first-person",
+   "kind": "glitch",
+   "category": "camera",
+   "title": "First-Person Camera Glitch",
+   "summary": "Two phone tricks left the camera stuck in first person. GTA 6 has no real first-person mode.",
+   "effect": "First-person view (no longer works)",
+   "steps": [],
+   "warning": "Closed by the 30 November and 8 December updates.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "patched",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/09/rockstar-quietly-patched-multiple-gta-6-glitches/",
+     "title": "Power Up Gaming — Glitches closed by the 8 December update"
+    },
+    {
+     "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+     "title": "Push Square — GTA 6 patch notes: all updates and fixes (Liam Croft)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "fake-infinite-money-button-combo",
+   "source_key": "arky-infinite",
+   "kind": "fake",
+   "category": "money",
+   "title": "FAKE: 'Infinite Money' Button Combo",
+   "summary": "The viral 'infinite money' sequence is just the official $250,000 cheat with an extra button press. It is not a glitch.",
+   "effect": null,
+   "steps": [],
+   "warning": "The real cheat needs the story finished and disables saving and trophies. The 'unlimited money' launch videos and a casino version promoted by a gambling company were never reproduced.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "fake",
+   "status_note": null,
+   "last_tested": null,
+   "confidence": "contradicted",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://x.com/ArkyUpdates/status/2123034203780686024",
+     "title": "X — Arky Updates, “GTA 6 infinite money glitch” post (claim)"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "title": "Red Bull Gaming — All 61 GTA 6 cheats (the $250,000 sequence)"
+    },
+    {
+     "url": "https://x.com/Duelbits/status/2123119143746777542",
+     "title": "X — Duelbits thread on an “infinite money glitch” (claim, gambling operator)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1suDPCYLPag",
+     "title": "YouTube — “GTA 6 unlimited money glitch” videos (example)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "fake-gta-6-online-glitches",
+   "source_key": "gta-online-dupes",
+   "kind": "fake",
+   "category": "other",
+   "title": "FAKE: 'GTA 6 Online' Glitches",
+   "summary": "GTA 6 has no online mode yet; these videos show GTA Online from GTA V.",
+   "effect": null,
+   "steps": [],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "fake",
+   "status_note": null,
+   "last_tested": null,
+   "confidence": "contradicted",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://vice.com/en/article/gta-6-online-release-date-rumors",
+     "title": "VICE — GTA 6 Online release date rumors explained"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "scam-money-generators-modded-saves",
+   "source_key": "safety",
+   "kind": "fake",
+   "category": "other",
+   "title": "SCAM: Money Generators & Modded Saves",
+   "summary": "Every real glitch is done with the controller. Any site or video asking for a download, your console login or a payment is a scam that can cost you your account.",
+   "effect": null,
+   "steps": [],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "fake",
+   "status_note": null,
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "bug-jason-locked-missing-tourists",
+   "source_key": "missing-tourists",
+   "kind": "bug",
+   "category": "progression",
+   "title": "Bug: Jason Can't Be Selected After 'Missing Tourists'",
+   "summary": "A Chapter 3 softlock where Jason stays greyed out after the warehouse meeting in Kelly County.",
+   "effect": null,
+   "steps": [],
+   "warning": "Fixed by update 01.003.000. If an old save is still stuck, reload a manual save from before the warehouse meeting.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "bug_fixed",
+   "status_note": "Fixed by update 01.003.000",
+   "last_tested": null,
+   "confidence": "official",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+     "title": "Push Square — GTA 6 patch notes: all updates and fixes (Liam Croft)"
+    },
+    {
+     "url": "https://gamerant.com/gta-6-update-1-003-patch-notes/",
+     "title": "Game Rant — GTA 6 update made changes not mentioned in the patch notes"
+    },
+    {
+     "url": "https://www.ibtimes.co.uk/gta-6-patch-chapter-3-softlock-red-barn-exploit-1834362",
+     "title": "IBTimes UK — GTA 6’s first patch: Jason softlock and red-barn money exploit remain"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "bug-fully-catered-repeat",
+   "source_key": "catering",
+   "kind": "bug",
+   "category": "progression",
+   "title": "Bug: 'Fully Catered' Repeats or Crashes",
+   "summary": "The mission could show twice or crash at the end. The same update also unblocked 'Power Play' and 'The Cartel Heist'.",
+   "effect": null,
+   "steps": [],
+   "warning": "Fixed by update 01.003.001.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "bug_fixed",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "official",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+     "title": "Push Square — GTA 6 patch notes: all updates and fixes (Liam Croft)"
+    },
+    {
+     "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+     "title": "Push Square — Patch notes, all versions"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "bug-frame-rate-drops",
+   "source_key": "fps",
+   "kind": "bug",
+   "category": "performance",
+   "title": "Frame Rate Drops",
+   "summary": "The game targets 30 fps with no other mode. Base PS5 dips when driving fast and in explosions; PS5 Pro holds it.",
+   "effect": null,
+   "steps": [],
+   "warning": "Not fixed. Update 01.003.000 only fixed a wrong frame rate on Xbox after pausing.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "bug_open",
+   "status_note": "Not fixed",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.pushsquare.com/news/2026/11/gta-6-base-ps5-performance-suffers-minor-and-sustained-frame-rate-drops-but-its-unwavering-on-ps5-pro",
+     "title": "Push Square — Frame rate on PS5 and PS5 Pro, quoting Digital Foundry"
+    },
+    {
+     "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+     "title": "Push Square — GTA 6 patch notes: all updates and fixes (Liam Croft)"
+    },
+    {
+     "url": "https://techradar.com/gaming/gta-6-will-launch-at-30fps-on-ps5-and-xbox-for-now-confirms-rockstar-but-while-60fps-is-reportedly-possible-its-a-40fps-mode-we-really-want-to-see",
+     "title": "TechRadar — GTA 6 will launch at 30fps, confirms Rockstar"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "bug-hdr-too-dark",
+   "source_key": "hdr",
+   "kind": "bug",
+   "category": "performance",
+   "title": "HDR Looks Too Dark or Washed Out",
+   "summary": "The in-game HDR calibration screen is misleading.",
+   "effect": null,
+   "steps": [
+    "Ignore the Rockstar logo on the calibration screen.",
+    "Judge brightness using the two boat-party pictures instead."
+   ],
+   "warning": "Not fixed, but easy to work around.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "bug_open",
+   "status_note": "Not fixed, but easy to work around",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/glitches/",
+     "site": "leonihub.com",
+     "title": "LeoniHub glitch tracker"
+    },
+    {
+     "url": "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not",
+     "title": "HDTVTest — GTA 6 in HDR: broken or not?"
+    },
+    {
+     "url": "https://www.pushsquare.com/guides/gta-6-hdr-settings",
+     "title": "Push Square — HDR settings explained, quoting HDTV Test (Sammy Barker)"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "xbox-quick-resume-high-fps",
+   "kind": "glitch",
+   "category": "performance",
+   "title": "Xbox Quick Resume Frame Rate Unlock",
+   "summary": "A display-settings and Quick Resume trick on Xbox Series X lifted the 30 fps cap, but the game then runs at roughly double speed.",
+   "effect": "Higher, unstable frame rate (about 40-90 fps reported) with sped-up gameplay",
+   "steps": [
+    "Set the Xbox's TV & display refresh rate to 60Hz.",
+    "Start GTA 6 and wait for the six stars in the intro.",
+    "Switch the console to 120Hz without quitting the game.",
+    "Cold-boot a different game (one not already in Quick Resume) from the guide.",
+    "Switch back to GTA 6."
+   ],
+   "warning": "Animations and physics run about twice as fast, so the game doesn't play as designed. Update 1.003.000 fixed a related Xbox frame-rate bug and probably closed this.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Xbox Series X",
+     "120Hz display"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "patched",
+   "status_note": "Probably closed by update 1.003.000 (30 Nov); not independently tested",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/news/2026-11-22-gta-6-xbox-series-x-60fps-quick-resume-glitch/",
+     "site": "gtascoop.com",
+     "title": "Xbox glitch unlocks higher FPS"
+    }
+   ],
+   "first_listed": "2026-11-22"
+  },
+  {
+   "slug": "mandy-house-phone-clip",
+   "kind": "glitch",
+   "category": "access",
+   "title": "Get Into Mandy's House After 'Pipework'",
+   "summary": "The same phone-clip exploit used for the Thrax garage let players back into Mandy's house after it locks. No reward, mostly for roleplay.",
+   "effect": "Access to a locked interior (no longer works)",
+   "steps": [],
+   "warning": "Rockstar's 8 December notes list a fix for the phone clipping exploit.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "status": "patched",
+   "status_note": "Fixed by update 01.003.001",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://powerupgaming.co.uk/2026/12/09/rockstar-quietly-patched-multiple-gta-6-glitches/",
+     "site": "powerupgaming.co.uk",
+     "title": "Rockstar quietly patched multiple GTA 6 glitches"
+    }
+   ],
+   "first_listed": "2026-12-09"
+  },
+  {
+   "slug": "cheat-250-000",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: $250,000",
+   "summary": null,
+   "effect": null,
+   "code": "Up, Right, Down, Left, Up, Left, Down, Right",
+   "unlock": "Finish the main story",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Up, Right, Down, Left, Up, Left, Down, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Finish the main story"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-drunk",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Drunk",
+   "summary": null,
+   "effect": null,
+   "code": "Up, Left, Right, Up, Up, Left, Right, Up, Left, Right",
+   "unlock": "Spend $2,500 on alcohol",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Up, Left, Right, Up, Up, Left, Right, Up, Left, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Spend $2,500 on alcohol"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-raise-heat-level",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Raise Heat Level",
+   "summary": null,
+   "effect": null,
+   "code": "Left, Down, Right, Down, Up, Down, Up",
+   "unlock": "Lose a 3-star wanted level 25 times",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Down, Right, Down, Up, Down, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Lose a 3-star wanted level 25 times"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-raise-wanted-level",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Raise Wanted Level",
+   "summary": null,
+   "effect": null,
+   "code": "Left, Down, Right, Down, Up, Right, Up",
+   "unlock": "Lose a 3-star wanted level 50 times",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Down, Right, Down, Up, Right, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Lose a 3-star wanted level 50 times"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-unlimited-focus",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Unlimited Focus",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Up, Down, Up, Down, Up, Down, Up, Right",
+   "unlock": "Finish the main story",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Up, Down, Up, Down, Up, Down, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Finish the main story"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-no-fall-damage",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: No Fall Damage",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Up, Up, Up, Up, Up, Up, Down",
+   "unlock": "Survive a 40 ft fall 20 times",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Up, Up, Up, Up, Up, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Survive a 40 ft fall 20 times"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-parachute",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Parachute",
+   "summary": null,
+   "effect": null,
+   "code": "Right, Up, Left, Up, Right, Up, Left, Up, Right",
+   "unlock": "50 skydives or BASE jumps from 300 ft or higher",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Right, Up, Left, Up, Right, Up, Left, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 50 skydives or BASE jumps from 300 ft or higher"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-body-armor",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Body Armor",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Left, Up, Up, Up, Up, Up, Down, Down",
+   "unlock": "Complete 100 workouts",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Left, Up, Up, Up, Up, Up, Down, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Complete 100 workouts"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-repair-vehicle",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Repair Vehicle",
+   "summary": null,
+   "effect": null,
+   "code": "Right, Down, Down, Right, Down, Right, Right, Down",
+   "unlock": "Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Right, Down, Down, Right, Down, Right, Right, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-unlimited-nitrous",
+   "kind": "cheat",
+   "category": "player",
+   "title": "Cheat: Unlimited Nitrous",
+   "summary": null,
+   "effect": null,
+   "code": "Right, Down, Down, Right, Down, Right, Right, Left",
+   "unlock": "Complete 50 stunt jumps",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Right, Down, Down, Right, Down, Right, Right, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Complete 50 stunt jumps"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official player cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-max-ammo",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Max Ammo",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Right, Down, Left, Left, Up, Up, Down, Left",
+   "unlock": "25 bronze or better at shooting ranges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Right, Down, Left, Left, Up, Up, Down, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 25 bronze or better at shooting ranges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-infinite-ammo",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Infinite Ammo",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Right, Down, Left, Left, Up, Down, Down, Down",
+   "unlock": "25 silver or better at shooting ranges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Right, Down, Left, Left, Up, Down, Down, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 25 silver or better at shooting ranges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-no-reload",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: No Reload",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Right, Down, Left, Left, Up, Down, Down, Up",
+   "unlock": "25 gold medals at shooting ranges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Right, Down, Left, Left, Up, Down, Down, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 25 gold medals at shooting ranges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-all-explosive-weapons",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: All Explosive Weapons",
+   "summary": null,
+   "effect": null,
+   "code": "Right, Up, Left, Up, Right, Up, Left, Up, Left",
+   "unlock": "Throw 100 grenades",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Right, Up, Left, Up, Right, Up, Left, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Throw 100 grenades"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-incendiary-ammo",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Incendiary Ammo",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Right, Down, Left, Down, Up, Right, Down, Down",
+   "unlock": "Burn 100 enemies",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Right, Down, Left, Down, Up, Right, Down, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Burn 100 enemies"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-exploding-bottles",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Exploding Bottles",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Left, Left, Right, Down, Down, Up, Left",
+   "unlock": "Throw 100 Molotovs",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Left, Left, Right, Down, Down, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Throw 100 Molotovs"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-explosive-shotgun-mason-keen-shortstraw",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Explosive Shotgun (Mason & Keen Shortstraw)",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Right, Down, Left, Down, Up, Right, Down, Left",
+   "unlock": "Hit 100 enemies with explosive damage",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Right, Down, Left, Down, Up, Right, Down, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Hit 100 enemies with explosive damage"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-hauners-h-at-launcher",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Hauners H-AT launcher",
+   "summary": null,
+   "effect": null,
+   "code": "Right, Up, Left, Up, Right, Up, Left, Up, Up",
+   "unlock": "Blow up 100 vehicles",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Right, Up, Left, Up, Right, Up, Left, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Blow up 100 vehicles"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-attack-force-hits-send-targets-flying",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Attack Force (hits send targets flying)",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Left, Left, Right, Down, Down, Up, Down",
+   "unlock": "Finish the main story",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Left, Left, Right, Down, Down, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Finish the main story"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-exploding-balls",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Exploding Balls",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Left, Left, Right, Down, Down, Up, Right",
+   "unlock": "Hit 20 enemies with explosive damage",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Left, Left, Right, Down, Down, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Hit 20 enemies with explosive damage"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-vehicle-force-cars-launch-people",
+   "kind": "cheat",
+   "category": "combat",
+   "title": "Cheat: Vehicle Force (cars launch people)",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Up, Left, Left, Right, Down, Left, Up, Down",
+   "unlock": "Kill 25 enemies with a vehicle",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Up, Left, Left, Right, Down, Left, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Kill 25 enemies with a vehicle"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official combat cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-interstate-ambulance",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Interstate Ambulance",
+   "summary": "Spawns a Interstate Ambulance.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Right, Right",
+   "unlock": "Discover it in the Progress menu",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Right, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover it in the Progress menu"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-airboat-09",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Airboat 09",
+   "summary": "Spawns a Airboat 09.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Down, Up, Right",
+   "unlock": "5 Survival challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Down, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Survival challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-bravado-banshee",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Bravado Banshee",
+   "summary": "Spawns a Bravado Banshee.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Up, Left",
+   "unlock": "All Combat challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Combat challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-tuff-bmx",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Tuff BMX",
+   "summary": "Spawns a Tuff BMX.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Left, Up, Right",
+   "unlock": "5 Fitness challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Left, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Fitness challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-maibatsu-boomazoom",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Maibatsu Boomazoom",
+   "summary": "Spawns a Maibatsu Boomazoom.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Left, Up, Left",
+   "unlock": "5 Shopping challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Left, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Shopping challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-nagasaki-carbon-rs",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Nagasaki Carbon RS",
+   "summary": "Spawns a Nagasaki Carbon RS.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Left, Up, Up",
+   "unlock": "All Exploration challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Left, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Exploration challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-65-vapid-dominator",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: ’65 Vapid Dominator",
+   "summary": "Spawns a ’65 Vapid Dominator.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Left, Right",
+   "unlock": "All Fitness challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Left, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Fitness challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-progen-emerus",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Progen Emerus",
+   "summary": "Spawns a Progen Emerus.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Up, Right",
+   "unlock": "All Vehicle challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Vehicle challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-inflatable-flamingo",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Inflatable Flamingo",
+   "summary": "Spawns a Inflatable Flamingo.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Down, Up, Down",
+   "unlock": "Destroy 50 cocaine flamingos",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Down, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Destroy 50 cocaine flamingos"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-mtl-pumper",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: MTL Pumper",
+   "summary": "Spawns a MTL Pumper.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Right, Up",
+   "unlock": "Discover it in the Progress menu",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Right, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover it in the Progress menu"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-vapid-stanier-g2-taxi",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Vapid Stanier G2 Taxi",
+   "summary": "Spawns a Vapid Stanier G2 Taxi.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Right, Left",
+   "unlock": "5 Sports challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Right, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Sports challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-hauners-p-996-lazer",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Hauners P-996 Lazer",
+   "summary": "Spawns a Hauners P-996 Lazer.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Up, Up, Down",
+   "unlock": "All 80 challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Up, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All 80 challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-hvy-bulldozer",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: HVY Bulldozer",
+   "summary": "Spawns a HVY Bulldozer.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Right, Down",
+   "unlock": "Discover it in the Progress menu",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Right, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover it in the Progress menu"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-lapwing-mallard",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Lapwing Mallard",
+   "summary": "Spawns a Lapwing Mallard.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Up, Up, Up",
+   "unlock": "5 Vehicle challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Up, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Vehicle challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-brimstone-golfer",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Brimstone Golfer",
+   "summary": "Spawns a Brimstone Golfer.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Up, Down",
+   "unlock": "All Sports challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Sports challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-hauners-rhino-tank",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Hauners Rhino Tank",
+   "summary": "Spawns a Hauners Rhino Tank.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Left, Up",
+   "unlock": "All Survival challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Left, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Survival challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-maibatsu-sanchez",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Maibatsu Sanchez",
+   "summary": "Spawns a Maibatsu Sanchez.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Left, Right, Up",
+   "unlock": "5 Criminal challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Left, Right, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Criminal challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-nagasaki-sea-sparrow",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Nagasaki Sea Sparrow",
+   "summary": "Spawns a Nagasaki Sea Sparrow.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Up, Up, Right",
+   "unlock": "5 Exploration challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Up, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Exploration challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-speeder-700-gt",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Speeder 700 GT",
+   "summary": "Spawns a Speeder 700 GT.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Down, Up, Up",
+   "unlock": "5 Combat challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Down, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: 5 Combat challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-truffade-thrax",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Truffade Thrax",
+   "summary": "Spawns a Truffade Thrax.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Right, Up, Up",
+   "unlock": "All Shopping challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Right, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Shopping challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-western-zombie-bobber",
+   "kind": "cheat",
+   "category": "vehicle_spawn",
+   "title": "Cheat: Western Zombie Bobber",
+   "summary": "Spawns a Western Zombie Bobber.",
+   "effect": null,
+   "code": "Left, Up, Right, Down, Left, Left, Up, Down",
+   "unlock": "All Criminal challenges",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Left, Up, Right, Down, Left, Left, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: All Criminal challenges"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official vehicle spawn cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-move-time-forward",
+   "kind": "cheat",
+   "category": "environment",
+   "title": "Cheat: Move Time Forward",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Right, Up, Down, Right, Up, Up",
+   "unlock": "Find 10 collectible watches",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Right, Up, Down, Right, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Find 10 collectible watches"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official world cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-pause-time-of-day",
+   "kind": "cheat",
+   "category": "environment",
+   "title": "Cheat: Pause Time of Day",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Right, Up, Down, Right, Up, Left",
+   "unlock": "Find 20 collectible watches",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Right, Up, Down, Right, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Find 20 collectible watches"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official world cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-cycle-weather",
+   "kind": "cheat",
+   "category": "environment",
+   "title": "Cheat: Cycle Weather",
+   "summary": null,
+   "effect": null,
+   "code": "Down, Right, Up, Down, Right, Up, Right",
+   "unlock": "Finish the main story",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Right, Up, Down, Right, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Finish the main story"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official world cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-golden-hour",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Golden Hour",
+   "summary": "Applies the 'Golden Hour' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Up",
+   "unlock": "Spend 4 hours holding hands",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Up, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Spend 4 hours holding hands"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-powdered-sugar",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Powdered Sugar",
+   "summary": "Applies the 'Powdered Sugar' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Right",
+   "unlock": "Scan all space debris with WAiNK",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Up, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Scan all space debris with WAiNK"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-pinhole",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Pinhole",
+   "summary": "Applies the 'Pinhole' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Down",
+   "unlock": "Clear 25 gang operations with your partner",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Up, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Clear 25 gang operations with your partner"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-neon-jungle",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Neon Jungle",
+   "summary": "Applies the 'Neon Jungle' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Left",
+   "unlock": "Discover all 16 Girlypop vehicles",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Up, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover all 16 Girlypop vehicles"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-yesteryear",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Yesteryear",
+   "summary": "Applies the 'Yesteryear' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Up",
+   "unlock": "Discover the Hauners Ridgway",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Right, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover the Hauners Ridgway"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-cataclysm-murky-smoke",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Cataclysm (murky smoke)",
+   "summary": "Applies the 'Cataclysm (murky smoke)' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Right",
+   "unlock": "Discover Martha’s Vamos in the Progress menu",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Right, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Discover Martha’s Vamos in the Progress menu"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-videotape",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Videotape",
+   "summary": "Applies the 'Videotape' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Down",
+   "unlock": "Complete 50 activities with your partner",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Right, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Complete 50 activities with your partner"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-dark-mirror",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Dark Mirror",
+   "summary": "Applies the 'Dark Mirror' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Left",
+   "unlock": "Make $500,000 selling vehicles",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Right, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Make $500,000 selling vehicles"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-migraine",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Migraine",
+   "summary": "Applies the 'Migraine' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Up",
+   "unlock": "Survive 6 minutes at a 6-star wanted level",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Down, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Survive 6 minutes at a 6-star wanted level"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-dollhouse-vivid-colours-narrow-frame",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Dollhouse (vivid colours, narrow frame)",
+   "summary": "Applies the 'Dollhouse (vivid colours, narrow frame)' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Right",
+   "unlock": "Spend 8 hours with your partner",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Down, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Spend 8 hours with your partner"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-bubblegum",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Bubblegum",
+   "summary": "Applies the 'Bubblegum' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Down",
+   "unlock": "Find all 24 Vice City Flamingos cards",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Down, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Find all 24 Vice City Flamingos cards"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-fast-forward",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Fast Forward",
+   "summary": "Applies the 'Fast Forward' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Left",
+   "unlock": "Complete 50 meditations",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Down, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Complete 50 meditations"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-fisheye",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Fisheye",
+   "summary": "Applies the 'Fisheye' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Up",
+   "unlock": "Catch 100 fish",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Left, Up.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Catch 100 fish"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-faded-glory-old-colour-tv-look",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Faded Glory (old colour TV look)",
+   "summary": "Applies the 'Faded Glory (old colour TV look)' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Right",
+   "unlock": "Rob 50 stores with your partner",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Left, Right.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Rob 50 stores with your partner"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-pixel-art",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Pixel Art",
+   "summary": "Applies the 'Pixel Art' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Down",
+   "unlock": "Make $250,000 selling collectibles",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Left, Down.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Make $250,000 selling collectibles"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "cheat-hellscape",
+   "kind": "cheat",
+   "category": "screen_filter",
+   "title": "Cheat: Hellscape",
+   "summary": "Applies the 'Hellscape' screen filter.",
+   "effect": null,
+   "code": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Left",
+   "unlock": "Steal 100 cop vehicles",
+   "steps": [
+    "Finish the main story and meet this cheat's unlock goal (Progress > Cheats).",
+    "Press Up on the D-pad to open the phone, hold L1 / LB and press R1 / RB.",
+    "Enter: Down, Down, Up, Right, Right, Up, Left, Left, Left, Left.",
+    "Enter the same code again to turn it off."
+   ],
+   "warning": "Using any cheat turns off saving and trophies for that session. Don't use it on your main save.",
+   "requirements": {
+    "time": null,
+    "chapter": "Main story finished",
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Unlock: Steal 100 cop vehicles"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "status": "official",
+   "status_note": "Official screen filter cheat",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-cheats/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Cheats: All 61 Codes"
+    },
+    {
+     "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+     "site": "redbull.com",
+     "title": "All 61 GTA 6 cheats"
+    },
+    {
+     "url": "https://leonihub.com/en/cheats/",
+     "site": "leonihub.com",
+     "title": "LeoniHub cheats"
+    }
+   ],
+   "first_listed": "2026-11-30"
+  },
+  {
+   "slug": "trick-mark-guards",
+   "kind": "trick",
+   "category": "stealth",
+   "title": "Tag Guards with Binoculars",
+   "summary": "Mark enemies before going in so they stay tracked on screen and on the minimap.",
+   "effect": null,
+   "steps": [
+    "Hold L1 / LB and pick the binoculars (bottom-right slot).",
+    "Aim with L2 / LT and press Right on the D-pad with a guard in view.",
+    "In the dark or in trees, turn on Focus first: it outlines enemies in red."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-double-takedown",
+   "kind": "trick",
+   "category": "stealth",
+   "title": "Synchronised Double Takedown",
+   "summary": "Mark one guard and shoot another: your partner takes out the marked one at the same moment.",
+   "effect": null,
+   "steps": [
+    "With Jason and Lucia together, aim at a guard and press Right on the D-pad to mark them.",
+    "Shoot a different nearby guard; your partner fires at the marked one simultaneously.",
+    "With silencers on both and no witnesses, nobody else notices. Work one pair at a time."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": null,
+    "weather": null,
+    "items": [
+     "Silencers"
+    ],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-whistle",
+   "kind": "trick",
+   "category": "stealth",
+   "title": "Whistle to Lure a Guard",
+   "summary": "With no weapon out, you can whistle to pull a guard towards you for a silent takedown.",
+   "effect": null,
+   "steps": [
+    "Crouch or take cover with no weapon in hand.",
+    "Aim at a guard with L2 / LT and press Triangle / Y to whistle.",
+    "Step aside as they come; when they pass, hold R2 / RT from behind and tap Square / X until they drop.",
+    "Move the body if others patrol. Throwing a bottle or can works too."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-non-lethal",
+   "kind": "trick",
+   "category": "combat",
+   "title": "Non-Lethal Hits (Yellow Weak Spots)",
+   "summary": "Focus highlights hands, elbows and knees in yellow: hit there and people go down alive.",
+   "effect": "Keeps your 'Professional' criminal profile",
+   "steps": [
+    "Turn on Focus (L3 + R3).",
+    "Aim for the yellow spots; a yellow crosshair means out of the fight, red means a kill.",
+    "On police cars the yellow parts are the engine and wheels."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-dog-snacks",
+   "kind": "trick",
+   "category": "stealth",
+   "title": "Pet Snacks Calm Guard Dogs",
+   "summary": "Throw a pet snack to distract a guard dog long enough to slip past.",
+   "effect": "A few seconds to walk past; feeding animals also gives a little Focus",
+   "steps": [
+    "Buy Pet Snacks at a convenience store (about $6 for ten).",
+    "With no weapon out, aim at the dog with L2 / LT and choose Throw Snack."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-coil-shocker",
+   "kind": "trick",
+   "category": "weapons",
+   "title": "Steal the Coil Shocker Stun Gun",
+   "summary": "Some officers at one or two stars carry a yellow stun gun that no shop sells.",
+   "effect": "A ranged non-lethal weapon",
+   "steps": [
+    "At one or two stars, look for an officer holding the yellow Coil Shocker.",
+    "Knock them out and pick it up.",
+    "Store it in your registered car's trunk between jobs."
+   ],
+   "warning": "You lose it when you die, and its charges can't be bought.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-trunk-locker",
+   "kind": "trick",
+   "category": "vehicles",
+   "title": "Use Your Registered Car's Trunk as a Locker",
+   "summary": "Only a car registered to you keeps what's in its trunk: picked-up weapons, armor and up to five outfits.",
+   "effect": null,
+   "steps": [
+    "Register a car (Jason's truck works in Chapter 1).",
+    "Store picked-up weapons, armor and spare outfits in its trunk."
+   ],
+   "warning": "Don't keep loot bags there: an impounded car can lose them. Anything in a non-registered car is gone if you die or get arrested.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-mask",
+   "kind": "trick",
+   "category": "police",
+   "title": "Mask On Before, Off After",
+   "summary": "Wear a mask or bandana for the job and remove it out of sight: police look for the mask, not you.",
+   "effect": null,
+   "steps": [
+    "Buy a cheap mask at Ammu-Nation or a clothes shop.",
+    "Put it on out of sight (hold L1 / LB, then R1 / RB) before the job.",
+    "Take it off as soon as nobody can see you.",
+    "Check the icon under the stars: a white camera on red means erase the recorder in the building; a red camera in a cloud means the footage is online, so change clothes."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-getaway",
+   "kind": "trick",
+   "category": "vehicles",
+   "title": "Engine-Running Exit & Second Getaway Car",
+   "summary": "Leave the engine running for a fast getaway and have your partner follow in a second car.",
+   "effect": null,
+   "steps": [
+    "Press Triangle / Y twice to get out with the engine running.",
+    "Before a big job, park a second car a few streets away.",
+    "Once your partner is at its wheel, hold Right on the D-pad and press Square / X so they follow you."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-blue-circle",
+   "kind": "trick",
+   "category": "police",
+   "title": "Leave the Blue Circle Before Police Arrive",
+   "summary": "Police go to the scene before chasing a person. While the map circle is blue, nothing links you to the crime.",
+   "effect": null,
+   "steps": [
+    "After a crime, check the circle on the map.",
+    "Blue: just leave it before officers arrive and it's over.",
+    "Red: they're after you. Break line of sight first, then leave the circle (it only moves when you're seen)."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-helicopter",
+   "kind": "trick",
+   "category": "police",
+   "title": "Lose Police Helicopters & Dogs",
+   "summary": "A helicopter loses you in a tunnel or if you go through a building on foot. Dogs follow your trail anywhere.",
+   "effect": "Your map arrow changes colour when you're out of sight",
+   "steps": [
+    "Drive into a tunnel, or leave the car and cut through a building.",
+    "A few shots can make a helicopter turn back.",
+    "With police dogs around, keep moving instead of hiding."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-kiss",
+   "kind": "trick",
+   "category": "police",
+   "title": "A Long Kiss Ends a Police Search",
+   "summary": "With a strong relationship, a long kiss out of police sight makes officers drop the search.",
+   "effect": "Search ends like a good hiding spot; in shops and banks, customers leave",
+   "steps": [
+    "Have a relationship of 3 or 4 hearts.",
+    "Get out of the police's sight.",
+    "Aim at your partner and hold the kiss button until the circle fills."
+   ],
+   "warning": "Found by players in December; Rockstar may not intend it and a patch could remove it.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": [
+     "Relationship 3-4 hearts"
+    ]
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-map-reveal",
+   "kind": "trick",
+   "category": "map",
+   "title": "Reveal the Whole Map by Plane",
+   "summary": "Fly a crop duster across every map segment to uncover the entire map from Chapter 1, without alarms.",
+   "effect": "Full map plus the trophy 'The Goodtime State'",
+   "steps": [
+    "Take a Bottcher Duster or Lapwing Mammatus (no alarm, no tracker) from the airstrip south of Hamlet, in Mariana County or in Frogswater.",
+    "Fly in strips region by region: crossing a segment reveals it.",
+    "Press Down on the D-pad to check fuel; when it's yellow, land and swap planes.",
+    "Leave the airport and Mile Zero Air Station for last (flying over them brings police). Save by hand now and then."
+   ],
+   "warning": "Jets are faster but their tracker sends fighter jets after you.",
+   "requirements": {
+    "time": null,
+    "chapter": "Chapter 1+",
+    "character": null,
+    "alone": null,
+    "vehicle": "Crop duster or Lapwing Mammatus",
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-mission-index",
+   "kind": "trick",
+   "category": "progression",
+   "title": "Jump Straight to the Next Mission",
+   "summary": "The map has a mission index so you never hunt for the next job.",
+   "effect": "Also: dark-blue buildings on the map can be entered; pale ones can't",
+   "steps": [
+    "On the map, press Right on the D-pad to open the index (story first, optional below).",
+    "On foot, hold Down and cycle missions with L1 / R1 (LB / RB); set the route with R3 / RS."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-sleep-time",
+   "kind": "trick",
+   "category": "time",
+   "title": "Pick the Time of Day by Sleeping",
+   "summary": "Your current home's bed lets you wake at a chosen time, handy for night-only events.",
+   "effect": "Skipping a taxi ride also moves the clock. An in-game hour is 6 minutes; a day is 2 h 24 min.",
+   "steps": [
+    "Sleep in your current home's bed.",
+    "Choose 7 AM, 12:30 PM, 6 PM or just after midnight."
+   ],
+   "warning": "Sleeping does not save your game.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-skip-time/",
+     "site": "gtascoop.com",
+     "title": "How to skip time"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-free-repair",
+   "kind": "trick",
+   "category": "vehicles",
+   "title": "Repair or Recover Your Car for Free",
+   "summary": "Your own car can be fixed or recovered without paying.",
+   "effect": null,
+   "steps": [
+    "Chapter 1: after 'Just a Scratch', call Joey and he brings the truck back repaired, even from the water.",
+    "Any time: save, then load that save and your car is like new.",
+    "Impounded: the Personal section of the map index shows where. Steal it back and leave fast."
+   ],
+   "warning": "Only for cars that are yours. Sources disagree on whether Joey charges after the mission.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-push-car",
+   "kind": "trick",
+   "category": "vehicles",
+   "title": "Push Stuck Cars & Let Boats Cruise",
+   "summary": "You can shove a stuck vehicle free, and set a boat to keep sailing while you walk the deck.",
+   "effect": null,
+   "steps": [
+    "Stand against a vehicle, push the left stick towards it and press L3 / LS; hold Square / X to push harder.",
+    "At a boat's helm, press Triangle / Y twice to keep it sailing while you walk on deck.",
+    "Before diving, hold Left on the D-pad, choose Vehicle and drop the anchor."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-nitrous",
+   "kind": "trick",
+   "category": "vehicles",
+   "title": "Nitrous Boost for $5,000",
+   "summary": "Mod shops can fit a self-refilling nitrous boost.",
+   "effect": "Great for stunt jumps",
+   "steps": [
+    "At a mod shop, buy Performance > Boost (about $5,000).",
+    "Hold L3 / LS while accelerating (a short press without gas sounds the horn)."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-relationship",
+   "kind": "trick",
+   "category": "relationship",
+   "title": "Raise the Relationship Quickly",
+   "summary": "Several activities boost Jason and Lucia's relationship fast.",
+   "effect": null,
+   "steps": [
+    "Carve their initials in the Old Goliath tree with a knife (Chapter 2+, one-time big boost).",
+    "In a bar, order two drinks, hold L2 / LT to offer one and press Square / X to clink (repeatable).",
+    "Rob places together without killing anyone.",
+    "On the map, point at an activity and press Triangle / Y so your partner meets you there."
+   ],
+   "warning": "Ignoring calls/messages and leaving your partner behind on trips lowers it.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": "both",
+    "alone": false,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-stash-cash",
+   "kind": "trick",
+   "category": "money",
+   "title": "Stash or Bank Your Cash",
+   "summary": "Cash you carry is lost if you're Wasted or Busted.",
+   "effect": null,
+   "steps": [
+    "Hide money under the loose floorboards in Jason's bedroom.",
+    "Once the BuckMe app is set up, deposit what you don't need."
+   ],
+   "warning": "Before 'Tourist Trap', all cash and the BuckMe account are lost; only Family Savings survives.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-manual-saves",
+   "kind": "trick",
+   "category": "progression",
+   "title": "Keep Manual Saves",
+   "summary": "There's no general mission replay and only one autosave, so manual saves are your safety net.",
+   "effect": null,
+   "steps": [
+    "Use the 15 manual slots: keep your first save in its own slot.",
+    "Save before big choices and before trying any glitch."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-focus-doors",
+   "kind": "trick",
+   "category": "stealth",
+   "title": "Focus Shows Alarmed Doors",
+   "summary": "Focus colours doors white (safe) or red (alarmed) before you go in.",
+   "effect": null,
+   "steps": [
+    "Turn on Focus (L3 + R3) near a door.",
+    "White = go in safely; red = there's an alarm."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-change-clothes",
+   "kind": "trick",
+   "category": "police",
+   "title": "Change Outfit to Shake the Police",
+   "summary": "The Heat system tracks what witnesses saw, so a quick outfit change helps you disappear.",
+   "effect": null,
+   "steps": [
+    "Keep a spare outfit in your registered car's trunk.",
+    "Change once out of sight after a crime."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-film-cops",
+   "kind": "trick",
+   "category": "other",
+   "title": "Film Officers to Stop an Arrest",
+   "summary": "Point your phone camera at police making an arrest and they may let the suspect go.",
+   "effect": "The freed suspect sometimes gives you a tip",
+   "steps": [
+    "Open the phone camera and film officers during an arrest."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-cop-trunk",
+   "kind": "trick",
+   "category": "weapons",
+   "title": "Loot Police Car Trunks",
+   "summary": "Parked police cruisers carry weapons, armor and healing items in the trunk.",
+   "effect": null,
+   "steps": [
+    "Sneak up to a parked cruiser unseen.",
+    "Open the trunk and take the gear."
+   ],
+   "warning": "Getting seen earns a small wanted level.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-hide-in-car",
+   "kind": "trick",
+   "category": "police",
+   "title": "Duck in Your Car",
+   "summary": "Hold Circle / B while stopped to hide below the dashboard as a patrol passes.",
+   "effect": null,
+   "steps": [
+    "Stop the car.",
+    "Hold Circle / B to duck."
+   ],
+   "warning": "Doesn't work if the car itself has Heat.",
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-snapmatic-waypoint",
+   "kind": "trick",
+   "category": "map",
+   "title": "Use Photos as Waypoints",
+   "summary": "Any Snapmatic photo can set a route back to where it was taken.",
+   "effect": null,
+   "steps": [
+    "Open a photo in Snapmatic.",
+    "Choose Set Destination."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "reported",
+   "status_note": "Reported by one guide",
+   "last_tested": null,
+   "confidence": "single",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-gold-weapons",
+   "kind": "trick",
+   "category": "weapons",
+   "title": "Gold Weapon Icons = Unique Guns",
+   "summary": "Gold icons mark unique weapons. Once picked up, you can always get them back from a weapon locker.",
+   "effect": null,
+   "steps": [
+    "Pick up any weapon with a gold icon.",
+    "If lost, take it back out of an Ammu-Nation weapon locker."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    },
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-loot-without-fight",
+   "kind": "trick",
+   "category": "money",
+   "title": "Unguarded Loot from the First Hour",
+   "summary": "Several places hold valuable weapons with nobody guarding them.",
+   "effect": "Free unique weapons, kept after Chapter 1",
+   "steps": [
+    "Sunrise Motel, Tequesta: open the garage behind the motel and push through the wall of toilet paper (grenade launcher, armor, Cockroach Xtreme 556, gold card).",
+    "Antenna trailer in Balsero, opposite the Griffin range: lift the floor hatch (rocket launcher, Conspiracist Type 9).",
+    "Badger R&D Tower, Key Lento: climb to the very top of the antenna (Shrewsbury SM-69 sniper, card).",
+    "Marsh shack in Pelican Valley: read the phone on the floor (Swamp Bait Akulus, Cruel Huntsman's SM-69).",
+    "Spy ship wreck, Permit Keys: reach by boat and lift the deck hatch (Assassin Nipper .38)."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/money/",
+     "site": "leonihub.com",
+     "title": "LeoniHub money guide"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  },
+  {
+   "slug": "trick-mistakes",
+   "kind": "trick",
+   "category": "progression",
+   "title": "Costly Mistakes to Avoid",
+   "summary": "A few early actions can cost money, items or progress.",
+   "effect": null,
+   "steps": [
+    "Don't upgrade or respray Jason's truck before 'Just a Scratch': the free repair can vanish and leave you stuck.",
+    "In 'Gear Up', don't leave the store without the long gun, or the 'Feng Shui' call may not come.",
+    "Spend your cash before 'Tourist Trap': only Family Savings survives.",
+    "Don't rob banks, ATMs or payday lenders before 'Credit Check': dye packs ruin notes and mark your clothes.",
+    "Don't pay $1,580 for the sneakers in 'Ride or Die': you can get them free.",
+    "Don't replace a standout car's parts: its originals can be gone for good.",
+    "Never enter a cheat on your main save."
+   ],
+   "warning": null,
+   "requirements": {
+    "time": null,
+    "chapter": null,
+    "character": null,
+    "alone": null,
+    "vehicle": null,
+    "weather": null,
+    "items": [],
+    "other": []
+   },
+   "place": null,
+   "notes": null,
+   "code": null,
+   "unlock": null,
+   "status": "works",
+   "status_note": "Reported by several guides",
+   "last_tested": null,
+   "confidence": "several",
+   "sources": [
+    {
+     "url": "https://leonihub.com/en/tips/",
+     "site": "leonihub.com",
+     "title": "LeoniHub tips and tricks"
+    },
+    {
+     "url": "https://gtascoop.com/guides/gta-6-beginner-tips/",
+     "site": "gtascoop.com",
+     "title": "GTA 6 Beginner Tips"
+    }
+   ],
+   "first_listed": "2026-12-24"
+  }
+ ]
+}
