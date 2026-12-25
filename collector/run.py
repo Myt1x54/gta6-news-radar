@@ -26,6 +26,7 @@ REDDIT_MIN_INTERVAL = 5.0
 REDDIT_RETRY_SLEEP = 12.0  # wait then retry once on a 429
 
 import alerts
+import health
 import db
 import processing
 from config import (
@@ -176,6 +177,9 @@ def run(dry_run: bool = False, limit: int | None = None, no_ai: bool = False) ->
                 print(f"email: breaking alert sent for {alerted} story(ies)")
         except Exception as exc:  # noqa: BLE001
             print(f"email: alert send failed: {type(exc).__name__}: {exc}")
+
+        # Warn by email if a daily/periodic job silently stopped (never fails the run)
+        health.watchdog(client)
 
         # Housekeeping: drop raw articles/trends past retention (keeps under free tier)
         try:

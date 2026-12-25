@@ -289,7 +289,7 @@ easter eggs and secrets with location, requirements, map image and steps.
   pre-existing bug: groq SDK 0.11 rejects `max_completion_tokens` → use
   `max_tokens` (also fixed the Ideas job's Groq fallback).
 
-**Glitches & Tricks tab (2026-12-25) — BUILT, awaiting migration 0004.**
+**Glitches & Tricks tab (2026-12-25) — LIVE (116 rows loaded).**
 116 entries: 18 glitches (works/reported/patched), 61 official cheats, 30
 tricks, 4 bugs, 3 fakes/scams. All write-ups in our own words.
 - `collector/data/glitches_curated.json` — the content. Cheats parsed from GTA
@@ -312,6 +312,28 @@ tricks, 4 bugs, 3 fakes/scams. All write-ups in our own words.
 - No images: glitches aren't location-based and no licensed media exists;
   auto-matched YouTube thumbnails were rejected (money-glitch videos are often
   clickbait/scams). Kotaku/games.gg/insider-gaming bot-block — not bypassed.
+
+**Second sources + warning emails (2026-12-25) — BUILT, awaiting migration 0005.**
+- `supabase/migrations/0005_second_sources.sql`: origin `gtascoop` (secrets),
+  `news` (glitches), table `discovery_seen` (each candidate judged once:
+  added / merged / rejected).
+- `collector/discovery.py`: parsers for GTA Scoop's easter-egg index (162 h3
+  finds under "Easter eggs"/"Secrets", "Unconfirmed claims" skipped), LeoniHub
+  /en/tips/ (19 article ids), glitch headlines from our own `articles` (7 days).
+- `collector/ai/dedupe.py`: AI triage vs a fuzzy shortlist of existing entries
+  (a `match` not on the shortlist is discarded). Match -> add the source (secrets:
+  confirmed_count+1, single_source -> confirmed; disputed untouched). New -> row.
+- Secrets: new GTA Scoop finds fetch the full guide (1 req/s) as AI input, go
+  through the normal enrichment backlog. Glitches: new tips -> tricks (AI
+  write-up); headline-only glitches -> status `reported`, NO steps (link out,
+  never invent a method); if the tracker later lists it, `adoptable_news_row`
+  (fuzzy >= 80) hands that row to the tracker instead of adding a duplicate.
+  `curated_row` now merges sources so curated re-apply keeps added sources.
+- `collector/health.py`: `check_counts` (0 items or < 60% of last run's count,
+  stored in runs.errors.counts), `report` (ONE email per job, repeat only after
+  20 h or when a new problem appears; logged as runs job='warning'), `watchdog`
+  (from run.py every 10 min: secrets/glitches >48 h, youtube >12 h, digest/ideas
+  >30 h without a run). SMTP env added to the secrets/glitches workflow steps.
 
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,

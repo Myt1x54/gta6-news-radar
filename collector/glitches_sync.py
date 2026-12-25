@@ -25,7 +25,12 @@ from typing import Any
 
 import httpx
 
+import time
+
 import db
+import discovery
+import health
+from ai import dedupe
 from ai.glitches import enrich_glitches
 from config import GLITCHES_ENRICH_PER_RUN, GLITCHES_SYNC_HOURS, USER_AGENT
 from glitches_source import TRACKER_URL, parse_tracker, raw_text
@@ -83,6 +88,9 @@ def curated_row(entry: dict[str, Any], existing: dict[str, Any] | None) -> dict[
     if existing and existing.get("source_key"):
         for k in STATUS_FIELDS:
             row.pop(k, None)
+    if existing and "sources" in row:
+        # keep sources other jobs added (tracker refs, news reports)
+        row["sources"] = merge_sources(row["sources"], existing.get("sources") or [])
     return row
 
 
@@ -143,8 +151,131 @@ def apply_curated(client) -> int:
     return len(entries)
 
 
-def sync_tracker(client, http: httpx.Client, now: datetime) -> tuple[int, int]:
-    """Returns (status_changes, new_entries)."""
+NEWS_DAYS = 7
+NEWS_MAX_PER_RUN = 40
+TIPS_MAX_PER_RUN = 30
+ADOPT_SCORE = 80  # tracker item vs a news-found row: same glitch if titles this similar
+NEWS_NOTE = ("Spotted in a news report and not yet re-tested by the tracker. "
+             "Open the source for the exact method, and save first.")
+
+
+def adoptable_news_row(title: str, index: dict[str, dict[str, Any]]) -> str | None:
+    """A glitch we first saw in the news that the tracker has now listed:
+    return its slug so the tracker takes it over instead of adding a duplicate."""
+    from rapidfuzz import fuzz
+
+    best, best_slug = 0.0, None
+    for slug, r in index.items():
+        if r.get("origin") != "news" or r.get("source_key"):
+            continue
+        score = fuzz.token_set_ratio(title.lower(), (r.get("title") or "").lower())
+        if score > best:
+            best, best_slug = score, slug
+    return best_slug if best >= ADOPT_SCORE else None
+
+
+def news_row(c: dict[str, Any], v: Any, slug: str, today: str, now_iso: str) -> dict[str, Any]:
+    """A glitch only known from a headline: no invented steps, link out instead."""
+    return {
+        **CURATED_DEFAULTS,
+        "slug": slug,
+        "kind": "glitch",
+        "category": "other",
+        "title": v.name or c["title"],
+        "summary": v.summary,
+        "status": "reported",
+        "status_note": NEWS_NOTE,
+        "confidence": "single",
+        "sources": [{"url": c["url"], "site": discovery.source_site(c["url"]), "title": c["title"]}],
+        "origin": "news",
+        "raw_text": None,
+        "first_listed": today,
+        "enriched_at": now_iso,  # nothing for the AI to expand on
+    }
+
+
+def tip_row(c: dict[str, Any], v: Any, slug: str, today: str) -> dict[str, Any]:
+    return {
+        **CURATED_DEFAULTS,
+        "slug": slug,
+        "kind": "trick",
+        "category": "other",
+        "title": v.name or c["title"],
+        "status": "works",
+        "confidence": "several" if "several sources" in c["text"].lower() else "single",
+        "sources": [{"url": c["url"], "site": "leonihub.com", "title": f"LeoniHub tips: {c['title']}"}],
+        "origin": "tracker",
+        "raw_text": c["text"],
+        "first_listed": today,
+        "enriched_at": None,  # AI write-up from the tips text
+    }
+
+
+def _discover(client, job_thing: str, cands: list[dict[str, Any]], pool: list[dict[str, Any]],
+              make_row, now: datetime) -> dict[str, Any]:
+    """Shared triage: match -> add source, new -> make_row, else reject."""
+    stats: dict[str, Any] = {"listed": len(cands), "added": 0, "merged": 0, "rejected": 0, "calls": 0}
+    seen = db.get_seen_keys(client, "glitches")
+    todo = [c for c in cands if c["key"] not in seen]
+    if not todo:
+        return stats
+    by_slug = {r["slug"]: r for r in pool}
+    existing = [(r["slug"], r["title"]) for r in pool]
+    verdicts, stats["calls"], err = discovery.triage_all(job_thing, todo, existing, dedupe.triage, dedupe.nearest)
+    if err:
+        stats["ai"] = err
+    index = db.get_glitch_index(client)
+    today, now_iso = now.date().isoformat(), now.isoformat()
+    seen_rows, new_rows = [], []
+    for c in todo:
+        v = verdicts.get(c["key"])
+        if v is None:
+            continue
+        src = {"url": c["url"], "site": discovery.source_site(c["url"]), "title": c["title"]}
+        if v.match and v.match in by_slug:
+            merged = merge_sources(index.get(v.match, {}).get("sources") or [], [src])
+            db.update_glitch(client, v.match, {"sources": merged})
+            stats["merged"] += 1
+            seen_rows.append({"key": c["key"], "job": "glitches", "decision": "merged", "target_slug": v.match, "title": c["title"]})
+        elif v.on_topic:
+            slug = slugify(v.name or c["title"])
+            while slug in index:
+                slug = f"{slug}-2"[:90]
+            row = make_row(c, v, slug, today, now_iso)
+            new_rows.append(row)
+            index[slug] = row
+            stats["added"] += 1
+            seen_rows.append({"key": c["key"], "job": "glitches", "decision": "added", "target_slug": slug, "title": c["title"]})
+        else:
+            stats["rejected"] += 1
+            seen_rows.append({"key": c["key"], "job": "glitches", "decision": "rejected", "title": c["title"]})
+    if new_rows:
+        db.upsert_glitches(client, new_rows)
+    db.mark_seen(client, seen_rows)
+    return stats
+
+
+def discover_tips(client, http: httpx.Client, now: datetime, use_ai: bool) -> dict[str, Any]:
+    resp = http.get(discovery.TIPS_URL, timeout=30)
+    resp.raise_for_status()
+    cands = discovery.parse_tips(resp.text)
+    if not cands or not use_ai:
+        return {"listed": len(cands)}
+    pool = [r for r in db.get_titles(client, "glitches", "slug,title,kind") if r["kind"] == "trick"]
+    return _discover(client, "gameplay trick or tip", cands[:TIPS_MAX_PER_RUN * 3], pool,
+                     lambda c, v, slug, today, _now: tip_row(c, v, f"trick-{slug}"[:90], today), now)
+
+
+def discover_news(client, now: datetime, use_ai: bool) -> dict[str, Any]:
+    cands = discovery.glitch_headlines(db.get_recent_articles(client, NEWS_DAYS))[:NEWS_MAX_PER_RUN]
+    if not cands or not use_ai:
+        return {"listed": len(cands)}
+    pool = [r for r in db.get_titles(client, "glitches", "slug,title,kind") if r["kind"] in ("glitch", "bug", "fake")]
+    return _discover(client, "glitch, exploit or bug (one specific one, not a list)", cands, pool, news_row, now)
+
+
+def sync_tracker(client, http: httpx.Client, now: datetime) -> tuple[int, int, int]:
+    """Returns (status_changes, new_entries, items_listed)."""
     resp = http.get(TRACKER_URL, timeout=30)
     resp.raise_for_status()
     items = parse_tracker(resp.text)
@@ -163,13 +294,23 @@ def sync_tracker(client, http: httpx.Client, now: datetime) -> tuple[int, int]:
             db.update_glitch(client, row["slug"], fields)
         else:
             r = new_tracker_row(item, now.date().isoformat())
+            adopt = adoptable_news_row(item["title"], index)
+            if adopt:
+                # first seen in the news; the tracker now owns it (status + write-up)
+                r.pop("slug")
+                r["sources"] = merge_sources(index[adopt].get("sources") or [], r["sources"])
+                r.pop("first_listed", None)
+                db.update_glitch(client, adopt, r)
+                index[adopt]["source_key"] = item["key"]
+                changes += 1
+                continue
             if r["slug"] in index:  # same title, different key
                 r["slug"] = f"{r['slug']}-{item['key']}"[:90]
             new_rows.append(r)
     if new_rows:
         db.upsert_glitches(client, new_rows)
         added = len(new_rows)
-    return changes, added
+    return changes, added, len(items)
 
 
 def enrich_backlog(client) -> tuple[int, int, str | None]:
@@ -219,20 +360,46 @@ def run(force: bool = False, use_ai: bool = True) -> int:
     errors: dict[str, Any] = {}
     curated = apply_curated(client)
     changes = added = enriched = calls = 0
+    problems: list[str] = []
+    counts: dict[str, int] = {}
+    with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as http:
+        try:
+            changes, added, counts["LeoniHub glitch tracker"] = sync_tracker(client, http, now)
+        except Exception as exc:  # noqa: BLE001
+            errors["tracker"] = f"{type(exc).__name__}: {exc}"[:400]
+            problems.append(f"LeoniHub glitch tracker: check failed ({errors['tracker'][:160]})")
+        try:
+            time.sleep(1)
+            tips = discover_tips(client, http, now, use_ai)
+            counts["LeoniHub tips page"] = tips["listed"]
+            calls += tips.pop("calls", 0)
+            added += tips.get("added", 0)
+            errors["tips"] = tips
+        except Exception as exc:  # noqa: BLE001
+            errors["tips_error"] = f"{type(exc).__name__}: {exc}"[:400]
+            problems.append(f"LeoniHub tips page: check failed ({errors['tips_error'][:160]})")
     try:
-        with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as http:
-            changes, added = sync_tracker(client, http, now)
+        news = discover_news(client, now, use_ai)
+        calls += news.pop("calls", 0)
+        added += news.get("added", 0)
+        errors["news"] = news
     except Exception as exc:  # noqa: BLE001
-        errors["tracker"] = f"{type(exc).__name__}: {exc}"[:400]
+        errors["news_error"] = f"{type(exc).__name__}: {exc}"[:400]
+    problems += health.check_counts(counts, health.previous_counts(client, "glitches"))
+    errors["counts"] = counts
     if use_ai:
-        enriched, calls, ai_err = enrich_backlog(client)
+        enriched, n, ai_err = enrich_backlog(client)
+        calls += n
         if ai_err:
             errors["ai"] = ai_err
     errors["status_changes"] = changes
 
-    print(f"glitches: curated {curated}, status changes {changes}, new {added}, enriched {enriched}")
+    print(f"glitches: curated {curated}, status changes {changes}, new {added}, enriched {enriched}, "
+          f"tips {errors.get('tips')}, news {errors.get('news')}")
     db.finish_run(client, run_id, new_articles=added, new_stories=enriched,
                   ai_calls=calls, errors=errors)
+    if problems:
+        health.report(client, "Glitches", problems)
     return 0
 
 

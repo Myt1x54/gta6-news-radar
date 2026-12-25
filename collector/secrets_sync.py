@@ -29,6 +29,9 @@ from typing import Any
 import httpx
 
 import db
+import discovery
+import health
+from ai import dedupe
 from ai.secrets import enrich_secrets
 from config import (
     SECRETS_ENRICH_BATCH,
@@ -191,16 +194,14 @@ def curated_fields(entry: dict[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # stages
 # ---------------------------------------------------------------------------
-def sync_pages(client, http, now: datetime) -> tuple[int, int, int]:
+def sync_pages(client, http, now: datetime) -> tuple[int, int, int, int]:
     """Fetch new/changed entry pages (capped per run).
-    Returns (fetched, failed, remaining_after_this_run)."""
+    Returns (fetched, failed, remaining_after_this_run, sitemap_entries)."""
     index = db.get_secret_index(client)
     sitemap = http.get(SITEMAP_URL, timeout=30)
     sitemap.raise_for_status()
-    due = [
-        (url, lm) for url, lm in parse_sitemap(sitemap.text)
-        if needs_fetch(index.get(slug_from_url(url)), lm)
-    ]
+    listed = parse_sitemap(sitemap.text)
+    due = [(url, lm) for url, lm in listed if needs_fetch(index.get(slug_from_url(url)), lm)]
     todo = due[:SECRETS_MAX_FETCH_PER_RUN]
     remaining = len(due) - len(todo)
 
@@ -222,7 +223,7 @@ def sync_pages(client, http, now: datetime) -> tuple[int, int, int]:
     ]
     fill_regions(rows, pool)
     db.upsert_secrets(client, rows)
-    return len(rows), failed, remaining
+    return len(rows), failed, remaining, len(listed)
 
 
 def enrich_backlog(client) -> tuple[int, int, str | None]:
@@ -256,6 +257,108 @@ def enrich_backlog(client) -> tuple[int, int, str | None]:
             )
             done += 1
     return done, calls, last_err
+
+
+SCOOP_MAX_PER_RUN = 60
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:80] or "secret"
+
+
+def scoop_row(c: dict[str, Any], name: str | None, guide_text: str, slug: str, today: str) -> dict[str, Any]:
+    """A GTA Scoop find the big aggregator doesn't have -> new secrets row
+    (AI write-up comes from the normal enrichment backlog)."""
+    sources = [{"url": c["url"], "site": "gtascoop.com", "title": f"GTA Scoop: {c['title']}"}]
+    if c.get("guide_url"):
+        sources.append({"url": c["guide_url"], "site": "gtascoop.com", "title": "GTA Scoop full guide"})
+    return {
+        "slug": slug,
+        "title": name or c["title"],
+        "category": c["category"],
+        "sources": sources,
+        "confirmed_count": 1,
+        "verification": "single_source",
+        "raw_what": c["text"],
+        "raw_where": "",
+        "raw_how": guide_text,
+        "origin": "gtascoop",
+        "source_url": c["url"],
+        "first_listed": today,
+        "enriched_at": None,
+    }
+
+
+def merged_fields(row: dict[str, Any], src: dict[str, str]) -> dict[str, Any] | None:
+    """A second site lists the same find: add it as a source, count it as a
+    confirmation. None if that source is already there."""
+    sources = row.get("sources") or []
+    if any(s.get("url") == src["url"] for s in sources):
+        return None
+    out: dict[str, Any] = {
+        "sources": sources + [src],
+        "confirmed_count": int(row.get("confirmed_count") or 1) + 1,
+    }
+    if row.get("verification") == "single_source":
+        out["verification"] = "confirmed"
+    return out
+
+
+def discover_scoop(client, http, now: datetime, use_ai: bool) -> dict[str, Any]:
+    """Second source: GTA Scoop's easter-egg & secrets index."""
+    resp = http.get(discovery.SCOOP_INDEX_URL, timeout=30)
+    resp.raise_for_status()
+    cands = discovery.parse_scoop_index(resp.text)
+    stats: dict[str, Any] = {"listed": len(cands), "added": 0, "merged": 0, "rejected": 0, "calls": 0}
+    if not cands or not use_ai:
+        return stats
+    seen = db.get_seen_keys(client, "secrets")
+    todo = [c for c in cands if c["key"] not in seen][:SCOOP_MAX_PER_RUN]
+    if not todo:
+        return stats
+    rows = db.get_titles(client, "secrets", "slug,title,sources,confirmed_count,verification")
+    by_slug = {r["slug"]: r for r in rows}
+    existing = [(r["slug"], r["title"]) for r in rows]
+    verdicts, stats["calls"], err = discovery.triage_all(
+        "easter egg, secret or hidden event", todo, existing, dedupe.triage, dedupe.nearest
+    )
+    if err:
+        stats["ai"] = err
+    today = now.date().isoformat()
+    seen_rows = []
+    for c in todo:
+        v = verdicts.get(c["key"])
+        if v is None:
+            continue  # not judged (AI trouble) -> retry next run
+        src = {"url": c["url"], "site": "gtascoop.com", "title": f"GTA Scoop: {c['title']}"}
+        if v.match and v.match in by_slug:
+            fields = merged_fields(by_slug[v.match], src)
+            if fields:
+                db.update_secret(client, v.match, fields)
+            stats["merged"] += 1
+            seen_rows.append({"key": c["key"], "job": "secrets", "decision": "merged", "target_slug": v.match, "title": c["title"]})
+        elif v.on_topic:
+            guide = ""
+            if c.get("guide_url"):
+                try:
+                    time.sleep(SECRETS_FETCH_DELAY_SECONDS)
+                    g = http.get(c["guide_url"], timeout=30)
+                    g.raise_for_status()
+                    guide = discovery.article_text(g.text)
+                except Exception as exc:  # noqa: BLE001 - index text alone is enough
+                    print(f"  [secrets] guide fetch failed {c['guide_url']}: {type(exc).__name__}")
+            slug = _slug(v.name or c["title"])
+            if slug in by_slug:
+                slug = f"{slug}-gs"
+            db.upsert_secrets(client, [scoop_row(c, v.name, guide, slug, today)])
+            by_slug[slug] = {"slug": slug, "title": v.name or c["title"]}
+            stats["added"] += 1
+            seen_rows.append({"key": c["key"], "job": "secrets", "decision": "added", "target_slug": slug, "title": c["title"]})
+        else:
+            stats["rejected"] += 1
+            seen_rows.append({"key": c["key"], "job": "secrets", "decision": "rejected", "title": c["title"]})
+    db.mark_seen(client, seen_rows)
+    return stats
 
 
 def apply_curated(client) -> int:
@@ -316,20 +419,37 @@ def run(force: bool = False, use_ai: bool = True) -> int:
     run_id = db.start_run(client, "secrets")
     errors: dict[str, Any] = {"synced": do_sync}
     fetched = failed = enriched = calls = 0
+    problems: list[str] = []
 
     if do_sync:
-        try:
-            with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as http:
-                fetched, failed, remaining = sync_pages(client, http, now)
-            # Only a complete pass counts as "synced", so a capped bulk load
-            # carries on next run instead of waiting a day.
-            errors["synced"] = remaining == 0
-            errors["remaining"] = remaining
-        except Exception as exc:  # noqa: BLE001
-            errors["sync"] = f"{type(exc).__name__}: {exc}"[:400]
-            errors["synced"] = False
+        counts: dict[str, int] = {}
+        with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as http:
+            try:
+                fetched, failed, remaining, counts["everyeasteregg.com sitemap"] = sync_pages(client, http, now)
+                # Only a complete pass counts as "synced", so a capped bulk load
+                # carries on next run instead of waiting a day.
+                errors["synced"] = remaining == 0
+                errors["remaining"] = remaining
+            except Exception as exc:  # noqa: BLE001
+                errors["sync"] = f"{type(exc).__name__}: {exc}"[:400]
+                errors["synced"] = False
+                problems.append(f"everyeasteregg.com: sync failed ({errors['sync'][:160]})")
+            try:
+                scoop = discover_scoop(client, http, now, use_ai)
+                counts["GTA Scoop index"] = scoop["listed"]
+                calls += scoop.pop("calls", 0)
+                errors["scoop"] = scoop
+                print(f"secrets: GTA Scoop {scoop}")
+            except Exception as exc:  # noqa: BLE001
+                errors["scoop_error"] = f"{type(exc).__name__}: {exc}"[:400]
+                problems.append(f"GTA Scoop index: check failed ({errors['scoop_error'][:160]})")
+        problems += health.check_counts(counts, health.previous_counts(client, "secrets"))
+        errors["counts"] = counts
+        if failed and failed >= max(5, fetched):
+            problems.append(f"everyeasteregg.com: {failed} entry pages failed to load")
     if use_ai:
-        enriched, calls, ai_err = enrich_backlog(client)
+        enriched, n, ai_err = enrich_backlog(client)
+        calls += n
         if ai_err:
             errors["ai"] = ai_err
     curated = apply_curated(client)
@@ -340,6 +460,8 @@ def run(force: bool = False, use_ai: bool = True) -> int:
     )
     db.finish_run(client, run_id, new_articles=fetched, new_stories=enriched,
                   ai_calls=calls, errors=errors)
+    if problems:
+        health.report(client, "Secrets", problems)
     return 0
 
 

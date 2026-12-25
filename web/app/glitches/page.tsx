@@ -57,7 +57,8 @@ export default async function GlitchesPage({ searchParams }: { searchParams: SP 
 
         <p className="mt-10 text-[11px] leading-relaxed text-zinc-500">
           Compiled from outlet tests and player reports, each credited on its page; patch status follows the
-          LeoniHub glitch tracker. Cheat codes are cross-checked against two independent lists. Write-ups are
+          LeoniHub glitch tracker. New glitches are picked up daily from the tracker, LeoniHub&apos;s tips page
+          and GTA 6 news headlines — headline-only finds are marked “Reported” until tested. Cheat codes are cross-checked against two independent lists. Write-ups are
           our own — follow the source links for the originals.
         </p>
       </main>

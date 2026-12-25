@@ -62,7 +62,8 @@ export default async function SecretsPage({ searchParams }: { searchParams: SP }
         )}
 
         <p className="mt-10 text-[11px] leading-relaxed text-zinc-500">
-          Entries are compiled from player reports and guides, each credited on its page. Location
+          Entries are compiled from Every Easter Egg and GTA Scoop (checked daily for new finds), plus
+          our own research, each credited on its page. Finds listed by both count as confirmed. Location
           maps: YANIS v18 by YANIS &amp; the GTA VI Mapping Community (CC BY 4.0), via Every Easter
           Egg. Summaries are written for this dashboard; follow the source links for the originals.
         </p>

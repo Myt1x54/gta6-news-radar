@@ -371,7 +371,7 @@ def get_unenriched_secrets(client, limit: int) -> list[dict[str, Any]]:
         client.table("secrets")
         .select("slug,title,category,raw_what,raw_where,raw_how")
         .is_("enriched_at", "null")
-        .eq("origin", "everyeasteregg")
+        .in_("origin", ["everyeasteregg", "gtascoop"])
         .order("first_listed", desc=True)
         .limit(limit)
         .execute()
@@ -384,7 +384,7 @@ def count_unenriched_secrets(client) -> int:
         client.table("secrets")
         .select("id", count="exact")
         .is_("enriched_at", "null")
-        .eq("origin", "everyeasteregg")
+        .in_("origin", ["everyeasteregg", "gtascoop"])
         .execute()
     )
     return resp.count or 0
@@ -410,7 +410,7 @@ def get_last_run(client, job: str, synced_only: bool = False) -> datetime | None
 # ---------------------------------------------------------------------------
 # glitches
 # ---------------------------------------------------------------------------
-GLITCH_INDEX_COLUMNS = "slug,source_key,status,kind,sources,enriched_at,origin"
+GLITCH_INDEX_COLUMNS = "slug,source_key,status,kind,sources,enriched_at,origin,title"
 
 
 def get_glitch_index(client) -> dict[str, dict[str, Any]]:
@@ -433,7 +433,8 @@ def get_unenriched_glitches(client, limit: int) -> list[dict[str, Any]]:
     resp = (
         client.table("glitches")
         .select("slug,source_key,raw_text")
-        .eq("origin", "tracker")
+        .in_("origin", ["tracker", "news"])
+        .not_.is_("raw_text", "null")
         .is_("enriched_at", "null")
         .limit(limit)
         .execute()
@@ -589,3 +590,40 @@ def get_stories_for_rerank(client, hours: int) -> list[dict[str, Any]]:
         .execute()
     )
     return resp.data
+
+
+# ---------------------------------------------------------------------------
+# discovery (second sources)
+# ---------------------------------------------------------------------------
+def get_titles(client, table: str, columns: str = "slug,title") -> list[dict[str, Any]]:
+    out, start = [], 0
+    while True:
+        resp = client.table(table).select(columns).range(start, start + 999).execute()
+        out += resp.data or []
+        if len(resp.data or []) < 1000:
+            return out
+        start += 1000
+
+
+def get_seen_keys(client, job: str) -> set[str]:
+    out, start = set(), 0
+    while True:
+        resp = client.table("discovery_seen").select("key").eq("job", job).range(start, start + 999).execute()
+        out |= {r["key"] for r in resp.data or []}
+        if len(resp.data or []) < 1000:
+            return out
+        start += 1000
+
+
+def mark_seen(client, rows: list[dict[str, Any]]) -> None:
+    for i in range(0, len(rows), 200):
+        client.table("discovery_seen").upsert(rows[i : i + 200], on_conflict="key").execute()
+
+
+def get_recent_articles(client, days: int) -> list[dict[str, Any]]:
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    resp = (
+        client.table("articles").select("url,url_hash,title,snippet,published_at")
+        .gte("published_at", since).order("published_at", desc=True).limit(3000).execute()
+    )
+    return resp.data or []

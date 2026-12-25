@@ -197,5 +197,5 @@ export interface Glitch extends GlitchListItem {
   notes: string | null;
   sources: SecretSource[];
   enriched_at: string | null;
-  origin: "curated" | "tracker";
+  origin: "curated" | "tracker" | "news";
 }
