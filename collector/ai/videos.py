@@ -275,10 +275,18 @@ TOPIC_WORDS = {
               "what it does and exactly how to do it (buttons, where, when)"),
 }
 
+TOPIC_EXTRA = {
+    "secret": "",
+    "trick": ("A set of closely related moves (e.g. several combat combos, all the parkour moves) is ONE item "
+              "with one step per move. Give a place ONLY if the trick needs that specific spot; where the video "
+              "happens to be filmed is not a place (use null)."),
+}
+
 COMPILATION_PROMPT = """Watch this GTA 6 video and list EVERY distinct {what} it shows
 (a single-topic video gives one item). Write in your own words. The viewer's main
 problem is WHERE: give the exact spot using names shown on screen (map, minimap,
 signs) or said by the narrator, else describe landmarks. Never invent a place.
+{extra}
 Return JSON only:
 {{"relevant": true/false (false if it is not about GTA 6 {short}),
  "items": [{{
@@ -305,7 +313,7 @@ def build_compilation_body(video_id: str, title: str, duration_s: int | None, to
     return {
         "contents": [{"role": "user", "parts": [
             {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={video_id}"}, "videoMetadata": meta},
-            {"text": COMPILATION_PROMPT.format(what=what, short=short, focus=focus,
+            {"text": COMPILATION_PROMPT.format(what=what, short=short, focus=focus, extra=TOPIC_EXTRA[topic],
                                                regions=", ".join(REGIONS), title=title)},
         ]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
