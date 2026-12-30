@@ -19,7 +19,7 @@ WARN_REPEAT_HOURS = 20
 DROP_RATIO = 0.6          # warn if a source returns < 60% of last time's items
 
 # job -> max hours between successful runs before we call it stalled
-STALE_HOURS = {"secrets": 48, "glitches": 48, "youtube": 12, "digest": 30, "ideas": 30}
+STALE_HOURS = {"secrets": 48, "glitches": 48, "youtube": 12, "digest": 30, "ideas": 30, "yt_glitch": 36, "yt_secret": 60, "yt_trick": 60}
 
 
 def check_counts(counts: dict[str, int], previous: dict[str, int] | None) -> list[str]:

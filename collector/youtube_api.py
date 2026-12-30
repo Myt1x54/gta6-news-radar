@@ -171,3 +171,94 @@ def fetch_video_stats(
         rows.extend(parse_videos(resp.json(), now))
         units += VIDEOS_COST
     return rows, units
+
+
+# ---------------------------------------------------------------------------
+# glitch videos: full details + comments
+# ---------------------------------------------------------------------------
+COMMENTS_COST = 1
+
+
+def parse_video_details(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    out = []
+    for item in payload.get("items", []):
+        sn, st = item.get("snippet", {}), item.get("statistics", {})
+        thumbs = sn.get("thumbnails") or {}
+        thumb = (thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}).get("url")
+        out.append({
+            "video_id": item.get("id"),
+            "title": sn.get("title") or "",
+            "description": sn.get("description") or "",
+            "channel": sn.get("channelTitle"),
+            "channel_id": sn.get("channelId"),
+            "published_at": sn.get("publishedAt"),
+            "language": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
+            "duration_s": parse_iso_duration((item.get("contentDetails") or {}).get("duration")),
+            "views": int(st["viewCount"]) if st.get("viewCount") else None,
+            "likes": int(st["likeCount"]) if st.get("likeCount") else None,
+            "comment_count": int(st["commentCount"]) if st.get("commentCount") else None,
+            "thumbnail_url": thumb,
+        })
+    return out
+
+
+def fetch_video_details(http, api_key: str, video_ids: list[str]) -> tuple[list[dict[str, Any]], int]:
+    rows, units = [], 0
+    for i in range(0, len(video_ids), 50):
+        resp = http.get(
+            f"{API_BASE}/videos",
+            params={"key": api_key, "id": ",".join(video_ids[i : i + 50]),
+                    "part": "snippet,statistics,contentDetails"},
+            timeout=25,
+        )
+        resp.raise_for_status()
+        rows += parse_video_details(resp.json())
+        units += VIDEOS_COST
+    return rows, units
+
+
+def parse_comments(payload: dict[str, Any], channel_id: str | None, now: datetime | None = None) -> list[dict[str, Any]]:
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for item in payload.get("items", []):
+        top = ((item.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
+        text = (top.get("textOriginal") or top.get("textDisplay") or "").strip()
+        if not text:
+            continue
+        published = _parse_dt(top.get("publishedAt"))
+        out.append({
+            "text": text,
+            "published_at": published.isoformat() if published else None,
+            "age_days": max(0, (now - published).days) if published else None,
+            "likes": top.get("likeCount") or 0,
+            "by_creator": bool(channel_id) and (top.get("authorChannelId") or {}).get("value") == channel_id,
+        })
+    return out
+
+
+def fetch_comments(http, api_key: str, video_id: str, channel_id: str | None,
+                   order: str = "time", max_results: int = 100) -> tuple[list[dict[str, Any]], int]:
+    """Newest (or top) comments. Returns ([], 1) when comments are disabled."""
+    resp = http.get(
+        f"{API_BASE}/commentThreads",
+        params={"key": api_key, "videoId": video_id, "part": "snippet", "order": order,
+                "maxResults": max_results, "textFormat": "plainText"},
+        timeout=25,
+    )
+    if resp.status_code == 403 and "commentsDisabled" in resp.text:
+        return [], COMMENTS_COST
+    resp.raise_for_status()
+    return parse_comments(resp.json(), channel_id), COMMENTS_COST
+
+
+def search_ids(http, api_key: str, query: str, published_after_iso: str,
+               max_results: int = 50, order: str = "viewCount") -> tuple[list[str], int]:
+    resp = http.get(
+        f"{API_BASE}/search",
+        params={"key": api_key, "q": query, "part": "snippet", "type": "video", "order": order,
+                "publishedAfter": published_after_iso, "maxResults": max_results,
+                "relevanceLanguage": "en"},
+        timeout=25,
+    )
+    resp.raise_for_status()
+    return parse_search_ids(resp.json()), SEARCH_COST

@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import FoundToggle from "@/components/FoundToggle";
 import { CheatCode, StatusBadge } from "@/components/GlitchCard";
+import VideoPanel from "@/components/VideoPanel";
 import { createClient } from "@/lib/supabase/server";
 import { CONFIDENCE, STATUS, categoryLabel, shortDate } from "@/lib/glitches";
-import { requirementChips } from "@/lib/secrets";
-import type { Glitch, GlitchUserStatus } from "@/lib/types";
+import { VIDEO_DETAIL_SELECT, clock, flattenLinks, locatedOf, sortVideos } from "@/lib/videos";
+import { regionLabel, requirementChips } from "@/lib/secrets";
+import type { Glitch, GlitchUserStatus, VideoDetail } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -27,12 +29,20 @@ export default async function GlitchPage({ params }: { params: Promise<{ slug: s
   const { data } = await supabase.from("glitches").select("*").eq("slug", slug).maybeSingle();
   if (!data) notFound();
   const g = data as Glitch;
+  const { data: links } = await supabase.from("video_links").select(VIDEO_DETAIL_SELECT).eq("glitch_slug", slug);
+  const videos = sortVideos(flattenLinks<VideoDetail>(links), g.video_id);
+  const main = videos[0];
+  const located = locatedOf(videos);
+  const place = g.place ?? located?.place ?? null;
+  const region = g.region ?? located?.region ?? null;
+  const locationHow = g.location_how ?? located?.location_how ?? null;
+  const locAt = located?.location_at_s ?? null;
 
   const st = STATUS[g.status] ?? STATUS.reported;
   const chips = requirementChips(g.requirements);
   const steps = g.steps ?? [];
   const sources = g.sources ?? [];
-  const pending = g.origin === "tracker" && !g.enriched_at;
+  const pending = (g.origin === "tracker" || g.origin === "youtube") && !g.enriched_at;
   const tested = shortDate(g.last_tested);
   const changed = shortDate(g.status_changed_at);
   const dead = g.status === "patched" || g.status === "fake";
@@ -51,12 +61,25 @@ export default async function GlitchPage({ params }: { params: Promise<{ slug: s
         </div>
 
         <h1 className="mt-2 text-2xl font-semibold leading-tight text-zinc-50">{g.title.replace(/^Cheat: /, "")}</h1>
-        {g.place && (
-          <p className="mt-1 text-sm text-zinc-400">
-            <span aria-hidden="true">📍 </span>
-            <span className="sr-only">Where: </span>
-            {g.place}
-          </p>
+
+        {/* Where: the #1 question for a glitch, so it sits right under the title */}
+        {(g.kind === "glitch" || place) && (
+          <div className="mt-3 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3">
+            <p className="text-sm font-semibold text-sky-100">
+              <span aria-hidden="true">📍 </span>
+              {place ? [place, region ? regionLabel(region) : null].filter(Boolean).join(" · ") : "Location not confirmed yet"}
+            </p>
+            {locationHow && <p className="mt-1 text-sm text-sky-200/90">{locationHow}</p>}
+            <p className="mt-1 text-[11px] text-sky-200/70">
+              {place
+                ? located
+                  ? `${located.location_confidence === "high" ? "Named in the video" : "Described from the video footage"}${locAt != null ? `, shown at ${clock(locAt)}` : ""}.`
+                  : "From our guide sources."
+                : main
+                  ? "The video below shows it; the spot will be written down after the next check."
+                  : "No video found for this one yet."}
+            </p>
+          </div>
         )}
 
         {/* Status panel: visibility of system status */}
@@ -99,10 +122,13 @@ export default async function GlitchPage({ params }: { params: Promise<{ slug: s
           </Section>
         )}
 
+        {main && <VideoPanel videos={videos} kind={g.kind === "trick" ? "trick" : "glitch"} />}
+
         {pending ? (
           <p className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-sm text-zinc-300">
-            This one was just added to the tracker; the step-by-step write-up appears within a few hours.
-            Until then, use the sources below.
+            {g.origin === "youtube"
+              ? "Found on YouTube: the written location and steps appear after the video is watched (twice a day). Until then, watch the video above."
+              : "This one was just added to the tracker; the step-by-step write-up appears within a few hours. Until then, use the sources below."}
           </p>
         ) : (
           <>
@@ -138,7 +164,7 @@ export default async function GlitchPage({ params }: { params: Promise<{ slug: s
             )}
 
             {steps.length > 0 && (
-              <Section id="how" title={dead ? "How it used to work" : "How to do it"}>
+              <Section id="how" title={dead ? "How it used to work" : main?.steps?.length ? "How to do it (our guide)" : "How to do it"}>
                 <ol className="space-y-2">
                   {steps.map((step, i) => (
                     <li key={i} className="flex gap-3 text-sm leading-relaxed text-zinc-300">

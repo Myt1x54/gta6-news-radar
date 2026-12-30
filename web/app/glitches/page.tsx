@@ -1,13 +1,15 @@
 import Header from "@/components/Header";
 import GlitchesBrowser from "@/components/GlitchesBrowser";
 import { createClient } from "@/lib/supabase/server";
+import { VIDEO_LINKS_SELECT, withVideos } from "@/lib/videos";
 import { DEFAULT_GLITCH_FILTERS, GLITCH_VIEWS, type GlitchFilters } from "@/lib/glitches";
 import type { GlitchListItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const LIST_COLUMNS =
+const BASE_COLUMNS =
   "slug,kind,category,title,summary,effect,code,requirements,status,status_note,last_tested,status_changed_at,confidence,place,user_status,first_listed";
+const LIST_COLUMNS = `${BASE_COLUMNS},region,video_id,origin,${VIDEO_LINKS_SELECT}`;
 
 type SP = Promise<Record<string, string | undefined>>;
 
@@ -19,15 +21,23 @@ function readFilters(sp: Record<string, string | undefined>): GlitchFilters {
     q: (sp.q ?? "").slice(0, 100),
     category: (sp.category ?? "").slice(0, 40),
     tried: pick(sp.tried, ["any", "todo", "tried"] as const, "any"),
-    sort: pick(sp.sort, ["tested", "az", "confidence"] as const, "tested"),
+    sort: pick(sp.sort, ["tested", "comments", "az", "confidence"] as const, "tested"),
+    video: sp.video === "true",
   };
 }
 
 export default async function GlitchesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const supabase = await createClient();
-  const { data, error } = await supabase.from("glitches").select(LIST_COLUMNS).limit(2000);
-  const items = (data ?? []) as GlitchListItem[];
+  const first = await supabase.from("glitches").select(LIST_COLUMNS).limit(2000);
+  let data: unknown = first.data;
+  let error = first.error;
+  if (error && /video_links|yt_videos|region|video_id/.test(error.message)) {
+    // Migration 0007 not run yet: show the page without videos.
+    const plain = await supabase.from("glitches").select(BASE_COLUMNS).limit(2000);
+    ({ data, error } = plain);
+  }
+  const items = withVideos<GlitchListItem>(data);
 
   return (
     <>
@@ -58,7 +68,9 @@ export default async function GlitchesPage({ searchParams }: { searchParams: SP 
         <p className="mt-10 text-[11px] leading-relaxed text-zinc-500">
           Compiled from outlet tests and player reports, each credited on its page; patch status follows the
           LeoniHub glitch tracker. New glitches are picked up daily from the tracker, LeoniHub&apos;s tips page
-          and GTA 6 news headlines — headline-only finds are marked “Reported” until tested. Cheat codes are cross-checked against two independent lists. Write-ups are
+          and GTA 6 news headlines — headline-only finds are marked “Reported” until tested. Videos come from
+          YouTube: an AI watches them to write down the location and steps, and reads the newest comments to see
+          whether players say it still works (comment text isn&apos;t stored, only the counts). Cheat codes are cross-checked against two independent lists. Write-ups are
           our own — follow the source links for the originals.
         </p>
       </main>

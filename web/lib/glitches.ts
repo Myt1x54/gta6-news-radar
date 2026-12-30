@@ -1,4 +1,5 @@
-import type { GlitchListItem, GlitchStatus } from "./types";
+import type { GlitchListItem, GlitchStatus, VideoEntry } from "./types";
+import { VERDICT_RANK, bestOf } from "./videos";
 
 /** Top-level views: a handful of clear choices (Hick's law), each with a count. */
 export const GLITCH_VIEWS = [
@@ -88,6 +89,7 @@ export const CONFIDENCE: Record<string, string> = {
 
 export const GLITCH_CATEGORY: Record<string, string> = {
   money: "Money",
+  outfit: "Outfits & clothing",
   vehicles: "Vehicles",
   weapons: "Weapons",
   combat: "Combat",
@@ -119,7 +121,12 @@ export function codeArrows(code: string): string[] {
   return code.split(/,\s*/).map((t) => ARROW[t.trim().toLowerCase()] ?? t.trim());
 }
 
-export type GlitchSort = "tested" | "az" | "confidence";
+/** The glitch's chosen video (the job stores it in video_id), else the best-rated one. */
+export function bestVideo(g: GlitchListItem): VideoEntry | null {
+  return bestOf(g.videos, g.video_id);
+}
+
+export type GlitchSort = "tested" | "comments" | "az" | "confidence";
 export type TriedFilter = "any" | "todo" | "tried";
 
 export interface GlitchFilters {
@@ -128,6 +135,7 @@ export interface GlitchFilters {
   category: string;
   tried: TriedFilter;
   sort: GlitchSort;
+  video: boolean;
 }
 
 export const DEFAULT_GLITCH_FILTERS: GlitchFilters = {
@@ -136,6 +144,7 @@ export const DEFAULT_GLITCH_FILTERS: GlitchFilters = {
   category: "",
   tried: "any",
   sort: "tested",
+  video: false,
 };
 
 const CONF_RANK: Record<string, number> = { official: 4, several: 3, single: 2, disputed: 1, contradicted: 0 };
@@ -143,12 +152,18 @@ const STATUS_RANK: Record<GlitchStatus, number> = {
   works: 6, official: 5, reported: 4, bug_open: 3, bug_fixed: 2, patched: 1, fake: 0,
 };
 
+function vrank(g: GlitchListItem): number {
+  const v = bestVideo(g);
+  return v ? VERDICT_RANK[v.verdict] : -1;
+}
+
 export function applyGlitchFilters(items: GlitchListItem[], f: GlitchFilters): GlitchListItem[] {
   const q = f.q.trim().toLowerCase();
   const out = items.filter((g) => {
     if (!inGlitchView(g, f.view)) return false;
     if (f.category && g.category !== f.category) return false;
     if (f.tried !== "any" && (g.user_status === "tried" ? "tried" : "todo") !== f.tried) return false;
+    if (f.video && !g.videos?.length) return false;
     if (q) {
       const hay = [g.title, g.summary, g.effect, g.place, categoryLabel(g.category), g.code]
         .join(" ")
@@ -161,7 +176,11 @@ export function applyGlitchFilters(items: GlitchListItem[], f: GlitchFilters): G
     // Working first, then most recently tested/listed.
     tested: (a, b) =>
       STATUS_RANK[b.status] - STATUS_RANK[a.status] ||
+      vrank(b) - vrank(a) ||
       (b.last_tested ?? b.first_listed ?? "").localeCompare(a.last_tested ?? a.first_listed ?? ""),
+    // Most "it works for me" comments this week first.
+    comments: (a, b) =>
+      (bestVideo(b)?.works_7d ?? -1) - (bestVideo(a)?.works_7d ?? -1) || vrank(b) - vrank(a),
     az: (a, b) => a.title.localeCompare(b.title),
     confidence: (a, b) => (CONF_RANK[b.confidence] ?? 0) - (CONF_RANK[a.confidence] ?? 0),
   };

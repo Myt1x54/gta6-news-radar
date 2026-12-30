@@ -342,6 +342,47 @@ net +10 secrets (518), +2 news glitches (118). Triage is a bit non-deterministic
   (from run.py every 10 min: secrets/glitches >48 h, youtube >12 h, digest/ideas
   >30 h without a run). SMTP env added to the secrets/glitches workflow steps.
 
+**YouTube sources (2026-12-31) — BUILT, awaiting migration 0007.** Client
+feedback: glitches had no locations, he had to find YouTube videos himself.
+YouTube is now a source for glitches, tricks AND secrets. (0006 made a
+`glitch_videos` table that never got data; 0007 drops it.)
+- Tables (`0007_youtube_sources.sql`): `yt_videos` (one row per video: stats,
+  topic glitch|trick|secret, Gemini `analysis`, comment counts/verdict, scam
+  flag, status active|rejected) + `video_links` (video -> glitch_slug OR
+  secret_slug, with start_s, place/region/location_how, location_at_s,
+  location_confidence, steps [{at_s,text}]). One compilation video can link
+  to many secrets, each at its own timestamp. `secrets.video_id` + origin
+  `youtube` added.
+- `collector/youtube_sources.py`, rides collect.yml (job `youtube-sources`,
+  25-min timeout), runs ONE due topic per trigger. Run jobs `yt_glitch` (12 h),
+  `yt_secret` + `yt_trick` (24 h). Manual `yt-sources.yml` (topic + `probe`
+  video id = dry run, writes nothing).
+  - glitch: 7 searches (21 days, viewCount, incl. outfit glitches now — client
+    wanted them) + 4 targeted for glitches with no video -> prefilter -> dedupe
+    triage (match or new origin=youtube) -> comments (newest 100 + top 50, AI
+    labels; creator + bot comments never count; 5-min budget) -> verdict ->
+    Gemini watches <=4 videos (first 15 min, fps 0.5) -> link gets place +
+    timestamps -> glitch gets video_id, place/region/location_how if missing;
+    youtube/news-origin also get steps + status from comments.
+  - secret / trick: searches ("easter eggs", "secret locations", "paranormal",
+    "tips and tricks"...) + targeted for secrets with no place -> Gemini
+    watches <=4 / <=2 per day (first 30 min, fps 0.25) and LISTS every item
+    with start_s + location -> triage per item vs our entries -> link, or new
+    row (new secrets need a location; tricks get steps). Secrets keep their own
+    write-up; a video only fills place/region when unknown/inferred, adds a
+    source, and single_source -> confirmed once 2+ sites.
+- Quota: ~3,600 YouTube units/day extra (total ~5,100 of 10,000). Gemini
+  video ~5 h/day of the free 8 h. Comment TEXT never stored; deleted videos
+  removed each run; unwatched secret/trick videos + rejected rows purged after
+  30 days.
+- Web: `lib/videos.ts` (selects, flattenLinks/withVideos, VERDICT, sort,
+  youtubeUrl with &t=), `components/VideoPanel.tsx` (youtube-nocookie player,
+  "Jump to where the spot is shown", Open on YouTube, timestamped steps,
+  comment check for glitch videos, other videos with ↗ links). Glitch cards:
+  thumbnail + 📍 line + 💬 verdict + "▶ YouTube" link; secret cards: video
+  thumbnail when no map image + "▶ YouTube" link. Pages fall back to no videos
+  if 0007 isn't run.
+
 **ALL 8 PHASES COMPLETE.** Remaining user actions: add SMTP_* + YOUTUBE_API_KEY
 GitHub secrets; add GEMINI/GROQ keys to Vercel. Optional future: Reddit OAuth,
 clustering AI tie-breaker, raise alert threshold once reddit+youtube signals mature.

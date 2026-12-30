@@ -1,13 +1,15 @@
 import Header from "@/components/Header";
 import SecretsBrowser from "@/components/SecretsBrowser";
 import { createClient } from "@/lib/supabase/server";
+import { VIDEO_LINKS_SELECT, withVideos } from "@/lib/videos";
 import { DEFAULT_FILTERS, VIEWS, type Filters } from "@/lib/secrets";
 import type { SecretListItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const LIST_COLUMNS =
+const BASE_COLUMNS =
   "slug,title,category,is_paranormal,scare_level,summary,requirements,region,region_inferred,place,where_text,images,verification,confirmed_count,user_status,first_listed";
+const LIST_COLUMNS = `${BASE_COLUMNS},video_id,${VIDEO_LINKS_SELECT}`;
 
 type SP = Promise<Record<string, string | undefined>>;
 
@@ -27,13 +29,20 @@ function readFilters(sp: Record<string, string | undefined>): Filters {
 export default async function SecretsPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const supabase = await createClient();
-  const { data, error } = await supabase
+  const first = await supabase
     .from("secrets")
     .select(LIST_COLUMNS)
     .order("first_listed", { ascending: false })
     .limit(2000);
+  let data: unknown = first.data;
+  let error = first.error;
+  if (error && /video_links|yt_videos|video_id/.test(error.message)) {
+    // Migration 0007 not run yet: show the page without videos.
+    const plain = await supabase.from("secrets").select(BASE_COLUMNS).order("first_listed", { ascending: false }).limit(2000);
+    ({ data, error } = plain);
+  }
 
-  const items = (data ?? []) as SecretListItem[];
+  const items = withVideos<SecretListItem>(data);
 
   return (
     <>

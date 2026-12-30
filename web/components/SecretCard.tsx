@@ -3,6 +3,7 @@
 import Link from "next/link";
 import FoundToggle from "./FoundToggle";
 import { CATEGORY_LABEL, VERIFICATION, locationText, requirementChips } from "@/lib/secrets";
+import { bestOf, clock, compactViews, locatedOf, youtubeUrl } from "@/lib/videos";
 import type { SecretListItem, SecretStatus } from "@/lib/types";
 
 export function ScareMeter({ level }: { level: number | null }) {
@@ -33,6 +34,9 @@ export default function SecretCard({
   const v = VERIFICATION[secret.verification] ?? VERIFICATION.single_source;
   const href = `/secrets/${secret.slug}`;
   const found = secret.user_status === "found";
+  const video = bestOf(secret.videos, secret.video_id);
+  const located = locatedOf(secret.videos);
+  const thumb = !map && video?.thumbnail_url ? video : null;
 
   return (
     <article
@@ -52,6 +56,17 @@ export default function SecretCard({
             decoding="async"
             className="h-full w-full object-cover"
           />
+        ) : thumb ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={thumb.thumbnail_url!} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-lg text-white">▶</span>
+            </span>
+            <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[11px] text-zinc-100">
+              {compactViews(thumb.views)} views{thumb.start_s ? ` · at ${clock(thumb.start_s)}` : ""}
+            </span>
+          </>
         ) : (
           <span className="flex h-full items-center justify-center text-xs text-zinc-500">
             No location image yet
@@ -118,6 +133,16 @@ export default function SecretCard({
             status={secret.user_status}
             onChange={(next) => onStatusChange(secret.slug, next)}
           />
+          {video && (
+            <a
+              href={youtubeUrl(located ?? video)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex min-h-11 items-center px-2 text-sm text-zinc-300 hover:text-white"
+            >
+              <span aria-hidden="true">▶ </span>YouTube<span className="sr-only"> video for {secret.title} (opens in a new tab)</span>
+            </a>
+          )}
           <Link
             href={href}
             className="inline-flex min-h-11 items-center px-2 text-sm text-emerald-400 hover:text-emerald-300"

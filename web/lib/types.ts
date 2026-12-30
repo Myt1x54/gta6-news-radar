@@ -112,6 +112,8 @@ export interface SecretListItem {
   confirmed_count: number;
   user_status: SecretStatus;
   first_listed: string | null;
+  video_id?: string | null;
+  videos?: VideoEntry[];
 }
 
 export interface Secret extends SecretListItem {
@@ -186,8 +188,62 @@ export interface GlitchListItem {
   status_changed_at: string | null;
   confidence: GlitchConfidence;
   place: string | null;
+  region: string | null;
+  video_id: string | null;
+  origin: "curated" | "tracker" | "news" | "youtube";
   user_status: GlitchUserStatus;
   first_listed: string | null;
+  videos?: VideoEntry[];
+}
+
+export type CommentVerdict = "works" | "mixed" | "fails" | "patched" | "fake" | "unknown";
+
+export interface VideoStep {
+  at_s: number | null;
+  text: string;
+}
+
+/** One YouTube video as it relates to one entry (glitch, trick or secret):
+ *  video facts from yt_videos + "where in the video" from video_links. */
+export interface VideoEntry {
+  video_id: string;
+  title: string;
+  channel: string | null;
+  thumbnail_url: string | null;
+  duration_s: number | null;
+  views: number | null;
+  topic: "glitch" | "trick" | "secret";
+  verdict: CommentVerdict;
+  works_7d: number;
+  fails_7d: number;
+  patched_7d: number;
+  works_total: number;
+  fails_total: number;
+  patched_total: number;
+  scam_risk: boolean;
+  start_s: number | null;           // where this entry starts in the video
+  place: string | null;
+  location_at_s: number | null;     // where the spot is shown/named
+  location_confidence: string | null;
+}
+
+/** Everything the detail pages show about a video. */
+export interface VideoDetail extends VideoEntry {
+  name: string | null;
+  summary: string | null;
+  region: string | null;
+  location_how: string | null;
+  steps: VideoStep[] | null;
+  is_compilation: boolean;
+  likes: number | null;
+  published_at: string | null;
+  comments_read: number;
+  last_works_at: string | null;
+  platform_notes: string | null;
+  comments_summary: string | null;
+  comments_checked_at: string | null;
+  scam_note: string | null;
+  platforms: string | null;
 }
 
 export interface Glitch extends GlitchListItem {
@@ -197,5 +253,5 @@ export interface Glitch extends GlitchListItem {
   notes: string | null;
   sources: SecretSource[];
   enriched_at: string | null;
-  origin: "curated" | "tracker" | "news";
+  location_how: string | null;
 }

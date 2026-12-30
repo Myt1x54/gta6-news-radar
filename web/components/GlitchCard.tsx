@@ -2,9 +2,34 @@
 
 import Link from "next/link";
 import FoundToggle from "./FoundToggle";
-import { STATUS, CONFIDENCE, categoryLabel, codeArrows, shortDate } from "@/lib/glitches";
-import { requirementChips } from "@/lib/secrets";
-import type { GlitchListItem, GlitchUserStatus } from "@/lib/types";
+import { STATUS, CONFIDENCE, bestVideo, categoryLabel, codeArrows, shortDate } from "@/lib/glitches";
+import { VERDICT, clock, compactViews, locatedOf, youtubeUrl } from "@/lib/videos";
+import { regionLabel, requirementChips } from "@/lib/secrets";
+import type { CommentVerdict, GlitchListItem, GlitchUserStatus } from "@/lib/types";
+
+/** Comment check at a glance: icon + words + the evidence count. */
+export function VerdictBadge({
+  verdict,
+  works,
+  fails,
+  className = "",
+}: {
+  verdict: CommentVerdict;
+  works?: number;
+  fails?: number;
+  className?: string;
+}) {
+  const v = VERDICT[verdict] ?? VERDICT.unknown;
+  const evidence =
+    works != null && fails != null && works + fails > 0 ? ` · ${works} ✓ / ${fails} ✕ this week` : "";
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium ${v.style} ${className}`}>
+      <span aria-hidden="true">💬 {v.icon}</span>
+      {v.short}
+      {evidence && <span className="font-normal opacity-80">{evidence}</span>}
+    </span>
+  );
+}
 
 /** D-pad sequence as big arrow keys, readable at a glance and to screen readers. */
 export function CheatCode({ code, size = "sm" }: { code: string; size?: "sm" | "lg" }) {
@@ -48,6 +73,11 @@ export default function GlitchCard({
   const tried = glitch.user_status === "tried";
   const dead = glitch.status === "patched" || glitch.status === "fake";
   const tested = shortDate(glitch.last_tested);
+  const video = bestVideo(glitch);
+  const located = locatedOf(glitch.videos);
+  const place = glitch.place ?? located?.place ?? null;
+  const at = clock(located?.location_at_s);
+  const where = place ? [place, glitch.region ? regionLabel(glitch.region) : null].filter(Boolean).join(" · ") : null;
 
   return (
     <article
@@ -57,6 +87,23 @@ export default function GlitchCard({
     >
       {/* Colour bar + status: the first thing you need to know */}
       <div className={`h-1 ${st.bar}`} aria-hidden="true" />
+      {video?.thumbnail_url && (
+        <Link href={href} className="group relative block aspect-video overflow-hidden bg-zinc-950" tabIndex={-1} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={video.thumbnail_url}
+            alt=""
+            loading="lazy"
+            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none ${dead ? "opacity-50 grayscale" : ""}`}
+          />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-lg text-white">▶</span>
+          </span>
+          <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[11px] text-zinc-100">
+            {compactViews(video.views)} views{video.duration_s ? ` · ${clock(video.duration_s)}` : ""}
+          </span>
+        </Link>
+      )}
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <StatusBadge status={glitch.status} />
@@ -75,6 +122,26 @@ export default function GlitchCard({
         </h3>
 
         {glitch.code && <CheatCode code={glitch.code} />}
+
+        {glitch.kind === "glitch" && (
+          <p className={`text-sm ${where ? "font-medium text-zinc-100" : "text-zinc-400"}`}>
+            <span aria-hidden="true">📍 </span>
+            <span className="sr-only">Location: </span>
+            {where ?? (video ? "Location: shown in the video" : "Location not confirmed yet")}
+            {where && at && <span className="font-normal text-zinc-400"> (shown at {at})</span>}
+          </p>
+        )}
+
+        {video && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <VerdictBadge verdict={video.verdict} works={video.works_7d} fails={video.fails_7d + video.patched_7d} />
+            {video.scam_risk && (
+              <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 text-rose-300">
+                <span aria-hidden="true">⚠ </span>Creator sells cash/saves
+              </span>
+            )}
+          </div>
+        )}
 
         {glitch.effect && (
           <p className="text-sm text-zinc-200">
@@ -112,6 +179,16 @@ export default function GlitchCard({
             offLabel="Mark tried"
             onChange={(next) => onStatusChange(glitch.slug, next)}
           />
+          {video && (
+            <a
+              href={youtubeUrl(located ?? video)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center px-2 text-sm text-zinc-300 hover:text-white"
+            >
+              <span aria-hidden="true">▶ </span>YouTube<span className="sr-only"> video for {glitch.title} (opens in a new tab)</span>
+            </a>
+          )}
           <Link href={href} className="inline-flex min-h-11 items-center px-2 text-sm text-emerald-400 hover:text-emerald-300">
             How to<span aria-hidden="true"> →</span>
             <span className="sr-only"> do {glitch.title}</span>

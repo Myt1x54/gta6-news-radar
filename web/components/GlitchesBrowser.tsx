@@ -61,7 +61,8 @@ export default function GlitchesBrowser({
     () => Array.from(new Set(viewItems.map((g) => g.category))).sort((a, b) => categoryLabel(a).localeCompare(categoryLabel(b))),
     [viewItems],
   );
-  const isFiltered = f.q !== "" || f.category !== "" || f.tried !== "any" || f.sort !== DEFAULT_GLITCH_FILTERS.sort;
+  const isFiltered =
+    f.q !== "" || f.category !== "" || f.tried !== "any" || f.video || f.sort !== DEFAULT_GLITCH_FILTERS.sort;
   const viewLabel = GLITCH_VIEWS.find((v) => v.key === f.view)?.label ?? "All";
 
   function onStatusChange(slug: string, next: GlitchUserStatus) {
@@ -97,7 +98,7 @@ export default function GlitchesBrowser({
         <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200">
           <span aria-hidden="true">💾 </span>
           Make a manual save before trying any glitch: updates can close them, and a few can leave you stuck.
-          Statuses are re-checked daily against the latest patch.
+          Statuses are re-checked daily, and YouTube comments twice a day (“💬” shows what players report).
         </p>
       )}
       {f.view === "cheats" && (
@@ -157,13 +158,26 @@ export default function GlitchesBrowser({
           <label htmlFor="glitch-sort" className="mb-1 block text-xs font-medium text-zinc-400">Sort by</label>
           <select id="glitch-sort" value={f.sort} onChange={(e) => set("sort", e.target.value as GlitchSort)} className={field}>
             <option value="tested">Working &amp; newest first</option>
+            <option value="comments">Most “it works” comments this week</option>
             <option value="confidence">Most confirmed</option>
             <option value="az">A–Z</option>
           </select>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-3">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-zinc-200">
+          <input
+            type="checkbox"
+            checked={f.video}
+            onChange={(e) => set("video", e.target.checked)}
+            className="h-5 w-5 accent-emerald-500"
+          />
+          Only show ones with a YouTube video
+        </label>
+      </div>
+
+      <div className="mt-2 flex items-center justify-between gap-3">
         <p role="status" aria-live="polite" className="text-sm text-zinc-300">
           {results.length === 0 ? "No matches" : `Showing ${Math.min(limit, results.length)} of ${results.length}`}
         </p>

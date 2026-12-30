@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import FoundToggle from "@/components/FoundToggle";
 import { ScareMeter } from "@/components/SecretCard";
+import VideoPanel from "@/components/VideoPanel";
 import { createClient } from "@/lib/supabase/server";
 import { CATEGORY_LABEL, VERIFICATION, locationText, requirementChips } from "@/lib/secrets";
-import type { Secret } from "@/lib/types";
+import { VIDEO_DETAIL_SELECT, clock, flattenLinks, locatedOf, sortVideos } from "@/lib/videos";
+import type { Secret, VideoDetail } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,9 @@ export default async function SecretPage({ params }: { params: Promise<{ slug: s
   const { data } = await supabase.from("secrets").select("*").eq("slug", slug).maybeSingle();
   if (!data) notFound();
   const s = data as Secret;
+  const { data: links } = await supabase.from("video_links").select(VIDEO_DETAIL_SELECT).eq("secret_slug", slug);
+  const videos = sortVideos(flattenLinks<VideoDetail>(links), s.video_id);
+  const located = locatedOf(videos);
 
   const v = VERIFICATION[s.verification] ?? VERIFICATION.single_source;
   const chips = requirementChips(s.requirements);
@@ -63,6 +68,11 @@ export default async function SecretPage({ params }: { params: Promise<{ slug: s
         {s.region_inferred && (
           <p className="mt-1 text-xs text-zinc-500">
             ≈ Area estimated from nearby mapped secrets — the map pin below is exact.
+          </p>
+        )}
+        {located?.location_at_s != null && (
+          <p className="mt-1 text-xs text-sky-300/90">
+            <span aria-hidden="true">▶ </span>The spot is shown in the video below at {clock(located.location_at_s)}.
           </p>
         )}
         <p className="mt-1 text-xs text-zinc-500">{v.help}</p>
@@ -123,6 +133,8 @@ export default async function SecretPage({ params }: { params: Promise<{ slug: s
             </div>
           )}
         </div>
+
+        {videos.length > 0 && <VideoPanel videos={videos} kind="secret" />}
 
         {pending ? (
           <p className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-sm text-zinc-300">
