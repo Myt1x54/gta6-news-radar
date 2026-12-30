@@ -117,7 +117,8 @@ NOT_ONE_GLITCH = re.compile(
 OTHER_TOPIC_REASONS = {"not a glitch video", "not a secret video", "not a trick video", "glitch video"}
 
 ITEM_THING = {
-    "secret": "GTA 6 easter egg, secret or hidden/paranormal event",
+    "secret": ("GTA 6 easter egg, secret, hidden location/item or paranormal event (NOT gameplay experiments "
+               "like 'can the police find me', sniper/hiding spots, challenges, tips or glitches)"),
     "trick": "GTA 6 gameplay tip or trick",
 }
 
