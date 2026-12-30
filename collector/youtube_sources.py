@@ -82,7 +82,7 @@ TOPICS = {
          "GTA 6 car glitch", "GTA 6 out of map glitch", "GTA 6 outfit glitch"),
         re.compile(r"glitch|exploit|\bdupe\b|duplicat|god ?mode|infinite|unlimited|out of (the )?map|"
                    r"under the map|\bclip|\bbug\b", re.I),
-        watches=4, targeted=4,
+        watches=6, targeted=4,
     ),
     "secret": Topic(
         "secret", "yt_secret", 24,
@@ -106,6 +106,16 @@ GLITCH_TRIAGE = (
     "glitches (a video showing two or three methods of the same glitch is fine; NOT news, tips lists, "
     "top-10 compilations, GTA Online/GTA 5 or mod menus)"
 )
+# Watching settles it: the AI then sees what the video shows, not just its title.
+WATCHED_THING = "GTA 6 story-mode glitch or exploit (outfit/clothing glitches included)"
+# Titles that are probably ONE glitch even though they don't say which.
+MAYBE_GLITCH = re.compile(r"glitch|exploit|god ?mode|infinite money|unlimited money|\bdupe\b|duplicat", re.I)
+NOT_ONE_GLITCH = re.compile(
+    r"\b(?<!gta )(?<!gta)\d+\s*\+?\s*(glitches|tips|things|facts|secrets|details|ways)\b|glitches (that|you)|facts|funny|fails|"
+    r"tested|compilation|\btop \d+|react|review|perfectly balanced|cheap|\bgta ?(5|v)\b|#gta5", re.I)
+# Reasons another topic may still want the video for.
+OTHER_TOPIC_REASONS = {"not a glitch video", "not a secret video", "not a trick video", "glitch video"}
+
 ITEM_THING = {
     "secret": "GTA 6 easter egg, secret or hidden/paranormal event",
     "trick": "GTA 6 gameplay tip or trick",
@@ -506,16 +516,21 @@ def search_candidates(store: Store, http, topic: Topic, now: datetime, stats: di
         found += ids
         units += u
     new_ids = [i for i in dict.fromkeys(found) if i not in store.videos]
-    if not new_ids:
-        return [], units
-    details, u = yt.fetch_video_details(http, YOUTUBE_API_KEY, new_ids)
+    details, u = yt.fetch_video_details(http, YOUTUBE_API_KEY, new_ids) if new_ids else ([], 0)
     units += u
+    # videos another topic's search turned down ("How to launch your car" from a
+    # glitch search) get a second look here, at no quota cost
+    details += [stored_details(r) for r in store.videos.values()
+                if r.get("status") == "rejected" and r.get("topic") != topic.key
+                and r.get("reject_reason") in OTHER_TOPIC_REASONS and (r.get("created_at") or "9") >= after]
     keep, rejected = [], []
     for d in details:
         reason = prefilter(d, topic)
         if reason == "LOW_VIEWS":
             continue
         if reason:
+            if d.get("_stored"):
+                continue  # already rejected by its own topic
             rejected.append(video_row(d, topic.key, status="rejected", reject_reason=reason))
         else:
             keep.append(d)
@@ -523,6 +538,14 @@ def search_candidates(store: Store, http, topic: Topic, now: datetime, stats: di
     stats["rejected"] = len(rejected)
     keep.sort(key=lambda d: d.get("views") or 0, reverse=True)
     return keep, units
+
+
+def stored_details(r: dict[str, Any]) -> dict[str, Any]:
+    """A stored yt_videos row back in the shape fetch_video_details returns."""
+    return {"video_id": r["video_id"], "title": r["title"], "description": r.get("raw_description") or "",
+            "channel": r.get("channel"), "channel_id": r.get("channel_id"), "published_at": r.get("published_at"),
+            "language": None, "duration_s": r.get("duration_s"), "views": r.get("views"), "likes": r.get("likes"),
+            "comment_count": r.get("comment_count"), "thumbnail_url": r.get("thumbnail_url"), "_stored": True}
 
 
 def targeted_queries(store: Store, topic: Topic) -> list[str]:
@@ -559,7 +582,11 @@ def discover_glitches(store: Store, http, now: datetime, stats: dict[str, Any]) 
         if v is None:
             continue
         if not v.on_topic:
-            videos.append(video_row(d, "glitch", status="rejected", reject_reason="not a single-glitch demo"))
+            if MAYBE_GLITCH.search(d["title"]) and not NOT_ONE_GLITCH.search(d["title"]):
+                videos.append(video_row(d, "glitch"))  # vague title: watching will tell which glitch
+                stats["to_identify"] = stats.get("to_identify", 0) + 1
+            else:
+                videos.append(video_row(d, "glitch", status="rejected", reject_reason="not a single-glitch demo"))
             continue
         slug = v.match if v.match in store.glitches else None
         name = v.name or d["title"]
@@ -616,12 +643,81 @@ def watch_glitch(store: Store, http, video: dict[str, Any], now_iso: str) -> Non
         store.update_video(video["video_id"], {"status": "rejected", "reject_reason": "video doesn't show a glitch",
                                                "analyzed_at": now_iso})
         return
-    analysis = {**a.model_dump(), **({"clues": clues} if clues else {})}
+    analysis = {**a.model_dump(), "identified": False, **({"clues": clues} if clues else {})}
     store.update_video(video["video_id"], {"analysis": analysis, "analyzed_at": now_iso, "analysis_model": model,
                                            "updated_at": now_iso})
-    for link in [l for l in store.links if l["video_id"] == video["video_id"] and l.get("glitch_slug")]:
-        store.save_link({**link_row(video["video_id"], a, glitch_slug=link["glitch_slug"]), "start_s": 0,
-                         "name": a.name or link.get("name"), "updated_at": now_iso})
+
+
+def identify_watched(store: Store, now: datetime, stats: dict[str, Any]) -> None:
+    """Match each watched glitch video again, now from what it SHOWS: confirm
+    its glitch, move it to the right one, or create a new glitch."""
+    from rapidfuzz import fuzz
+
+    from ai.videos import VideoAnalysis
+
+    todo = [v for v in store.videos.values() if v.get("topic") == "glitch" and v.get("status") == "active"
+            and v.get("analyzed_at") and "is_glitch_video" in (v.get("analysis") or {})
+            and not v["analysis"].get("identified")]
+    if not todo:
+        return
+    pool = [(g["slug"], dedupe.label(g)) for g in store.glitches.values() if g["kind"] in ("glitch", "bug", "fake")]
+    cands = []
+    for v in todo:
+        a = v["analysis"]
+        text = " ".join(x for x in (a.get("summary"), a.get("effect") and f"Effect: {a['effect']}.",
+                                    a.get("place") and f"Where: {a['place']}.") if x)
+        cands.append({"key": v["video_id"], "title": a.get("name") or v["title"], "text": text})
+    verdicts, calls, err = discovery.triage_all(WATCHED_THING, cands, pool, dedupe.triage, dedupe.nearest)
+    stats["ai_calls"] += calls
+    if err:
+        stats["identify_error"] = err
+    now_iso, today = now.isoformat(), now.date().isoformat()
+    made: list[tuple[str, str]] = []
+    moved = created = 0
+    for v in todo:
+        verdict = verdicts.get(v["video_id"])
+        if verdict is None:
+            continue  # AI failed: try again next run
+        vid, a = v["video_id"], VideoAnalysis.model_validate(v["analysis"])
+        current = [l for l in store.links if l["video_id"] == vid and l.get("glitch_slug")]
+        cur = current[0]["glitch_slug"] if current else None
+        own = cur and (store.glitches.get(cur) or {}).get("origin") == "youtube" and not any(
+            l["glitch_slug"] == cur and l["video_id"] != vid for l in store.links)  # glitch made from this video
+        if not verdict.on_topic:
+            target = cur
+        elif verdict.match in store.glitches:
+            target = verdict.match
+        elif own:
+            target = cur
+        else:
+            name = a.name or verdict.name or v["title"]
+            target = next((s for n, s in made if fuzz.token_set_ratio(n.lower(), name.lower()) >= 85), None)
+            if target is None:
+                target = slugify(name)
+                while target in store.glitches:
+                    target = f"{target}-yt"[:90]
+                row = new_glitch_row(name, a.summary or verdict.summary, v, target, today)
+                db.upsert_glitches(store.client, [row])
+                store.glitches[target] = row
+                made.append((name, target))
+                created += 1
+        if target is None:
+            store.update_video(vid, {"status": "rejected", "reject_reason": "couldn't tell which glitch"})
+            continue
+        for l in current:
+            if l["glitch_slug"] != target:
+                store.client.table("video_links").delete().eq("id", l["id"]).execute()
+                store.links.remove(l)
+                moved += 1
+                old = store.glitches.get(l["glitch_slug"]) or {}
+                if old and l.get("place") and old.get("place") == l["place"]:
+                    # that location came from this video, which shows a different glitch
+                    fields = {"place": None, "region": None, "location_how": None}
+                    db.update_glitch(store.client, old["slug"], fields)
+                    old.update(fields)
+        store.save_link({**link_row(vid, a, glitch_slug=target), "start_s": 0, "updated_at": now_iso})
+        store.update_video(vid, {"analysis": {**v["analysis"], "identified": True}, "updated_at": now_iso})
+    stats.update(identified=len(todo), moved=moved, created_after_watch=created)
 
 
 def watch_compilation_video(store: Store, http, video: dict[str, Any], topic: Topic, now: datetime,
@@ -690,6 +786,11 @@ def update_targets(store: Store, now_iso: str) -> int:
         if g.get("origin") == "youtube" and slug not in by_glitch and g.get("user_status", "todo") == "todo":
             store.client.table("glitches").delete().eq("slug", slug).execute()
             store.glitches.pop(slug)
+            changed += 1
+    for slug, g in store.glitches.items():
+        if g.get("video_id") and slug not in by_glitch:  # its video moved to another glitch
+            db.update_glitch(store.client, slug, {"video_id": None})
+            g["video_id"] = None
             changed += 1
     for slug, entries in by_glitch.items():
         g = store.glitches.get(slug)
@@ -774,6 +875,8 @@ def run(force: bool = False, only: str | None = None) -> int:
             if topic.key == "glitch":
                 units += comments_stage(store, http, now, stats, t0)
             watch_stage(store, http, topic, now, stats, t0)
+            if topic.key == "glitch":
+                identify_watched(store, now, stats)
             stats["updated"] = update_targets(store, now_iso)
 
             counts = {f"YouTube {topic.key} search": stats["search_found"]} if "search_found" in stats else {}
@@ -835,6 +938,9 @@ def watch_stage(store: Store, http, topic: Topic, now: datetime, stats: dict[str
             todo = [e for e in live if not e["video"].get("analyzed_at") and e["video"].get("verdict") not in ("patched", "fake")]
             if todo:
                 queue.append((not g.get("place"), max(todo, key=entry_score)["video"]))
+        linked = {l["video_id"] for l in store.links}
+        queue += [(True, v) for v in store.videos.values() if v.get("topic") == "glitch" and v.get("status") == "active"
+                  and not v.get("analyzed_at") and v["video_id"] not in linked]
         queue.sort(key=lambda x: (x[0], x[1].get("views") or 0), reverse=True)
         videos = [v for _, v in queue]
     else:

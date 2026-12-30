@@ -179,3 +179,26 @@ def test_parse_comments_marks_creator():
     ]}
     out = yt.parse_comments(payload, "UCcreator")
     assert [c["by_creator"] for c in out] == [False, True] and out[0]["likes"] == 3
+
+
+def test_vague_single_glitch_titles_are_kept_for_watching():
+    keep = ["This Glitch Lets You Own Any Vehicle in GTA 6 #gta6 #gtavi #gaming #shorts",
+            "The Invincibility Glitch in GTA 6 is Insane!",
+            "*NEVER SEEN* NEW GTA 6 MONEY GLITCH! 1 MILLION PER MIN! GTA 6 MONEY GLITCH! GTA 6 GLITCHES",
+            "Whoever Found This Glitch is a Genius - GTA6"]
+    drop = ["Free GTA 6 *Unpatched Glitch* 😭✌️ #GTA5 #GTA6 #Target #YouTubeShorts",
+            "GTA VI Facts and Glitches You Don't Know #4",
+            "I Tested VIRAL GTA 6 TikTok Glitches & They Actually WORKED...",
+            "Grand Theft Auto 6 IS A PERFECTLY BALANCED GAME WITH NO EXPLOITS",
+            "GTA Glitches That BROKE the Game! #gta #gtaonline #gta6",
+            "He Found A Real Life Glitch To Get GTA 6 Cheap 😂🎮"]
+    maybe = lambda t: bool(ys.MAYBE_GLITCH.search(t)) and not ys.NOT_ONE_GLITCH.search(t)
+    assert all(maybe(t) for t in keep), [t for t in keep if not maybe(t)]
+    assert not any(maybe(t) for t in drop), [t for t in drop if maybe(t)]
+
+
+def test_stored_details_round_trip_for_other_topics():
+    row = {"video_id": "car", "title": "How To Launch Your Car in GTA 6", "raw_description": "", "views": 15_000_000,
+           "duration_s": 40, "status": "rejected", "reject_reason": "not a glitch video", "topic": "glitch"}
+    d = ys.stored_details(row)
+    assert d["_stored"] and ys.prefilter(d, T) is None and ys.prefilter(d, S) == "not a secret video"
