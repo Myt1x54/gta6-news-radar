@@ -10,7 +10,7 @@ import json
 import time
 from typing import Any
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from ai import providers
 from config import GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_MODEL
@@ -25,6 +25,11 @@ class Verdict(BaseModel):
     match: str | None = None        # slug of an existing entry it duplicates
     name: str | None = None         # clean short name if new
     summary: str | None = None      # one sentence, own words, only from the candidate text
+
+    @field_validator("key", mode="before")
+    @classmethod
+    def _key_text(cls, v):
+        return str(v)  # models sometimes echo "0" back as 0
 
 
 class VerdictList(BaseModel):

@@ -202,3 +202,9 @@ def test_stored_details_round_trip_for_other_topics():
            "duration_s": 40, "status": "rejected", "reject_reason": "not a glitch video", "topic": "glitch"}
     d = ys.stored_details(row)
     assert d["_stored"] and ys.prefilter(d, T) is None and ys.prefilter(d, S) == "not a secret video"
+
+
+def test_triage_keys_echoed_as_numbers_are_accepted():
+    from ai.dedupe import VerdictList
+    out = VerdictList.model_validate({"verdicts": [{"key": 0, "on_topic": True}]})
+    assert out.verdicts[0].key == "0"

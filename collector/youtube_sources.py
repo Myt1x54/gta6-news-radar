@@ -314,7 +314,7 @@ def secret_update(secret: dict[str, Any], entries: list[dict[str, Any]]) -> dict
         f["video_id"] = best["video"]["video_id"]
     loc = _located(entries)
     from_video = secret.get("origin") == "youtube"
-    if loc:
+    if loc and (from_video or loc.get("location_confidence") == "high"):  # vague guesses don't fill our rows
         if not secret.get("place") or from_video:
             f["place"] = loc["place"]
         if loc.get("region") and (not secret.get("region") or secret.get("region") == "unknown"
@@ -730,52 +730,83 @@ def watch_compilation_video(store: Store, http, video: dict[str, Any], topic: To
                                                "analyzed_at": now_iso})
         return
     store.update_video(video["video_id"], {
-        "analysis": {"items": [i.model_dump() for i in comp.items]}, "analyzed_at": now_iso,
+        "analysis": {"items": [i.model_dump() for i in comp.items], "linked": False}, "analyzed_at": now_iso,
         "analysis_model": model, "is_compilation": len(comp.items) > 1, "updated_at": now_iso,
     })
-    items = [i for i in comp.items if i.place or i.location_how or i.steps]  # useless without where/how
+
+
+def link_items(store: Store, topic: Topic, now: datetime, stats: dict[str, Any]) -> None:
+    """Match every item Gemini listed in a watched secret/trick video to one of
+    our entries (or add it). Per-item results are kept in the analysis, so a
+    failed AI call is simply retried next run."""
+    from ai.videos import Item
+
+    now_iso, today = now.isoformat(), now.date().isoformat()
+    todo = [v for v in store.videos.values() if v.get("topic") == topic.key and v.get("status") == "active"
+            and (v.get("analysis") or {}).get("items") and not v["analysis"].get("linked")]
     if topic.key == "secret":
         pool = [(s["slug"], dedupe.label(s)) for s in store.secrets.values()]
     else:
         pool = [(g["slug"], dedupe.label(g)) for g in store.glitches.values() if g["kind"] == "trick"]
-    cands = [{"key": str(n), "title": it.name, "text": f"{it.summary or ''} {it.place or ''}"} for n, it in enumerate(items)]
-    verdicts, calls, err = discovery.triage_all(ITEM_THING[topic.key], cands, pool, dedupe.triage, dedupe.nearest)
-    stats["ai_calls"] += calls
-    if err:
-        stats[f"{topic.key}_triage_error"] = err
-    today = now.date().isoformat()
-    for n, it in enumerate(items):
-        v = verdicts.get(str(n))
-        if v is None or not v.on_topic:
-            continue
-        if topic.key == "secret":
-            slug = v.match if v.match in store.secrets else None
-            if slug is None:
-                if not (it.place or it.location_how):
-                    continue  # a new secret needs a location
-                slug = slugify(it.name)[:80]
-                while slug in store.secrets:
-                    slug = f"{slug}-yt"
-                row = new_secret_row(it, video, slug, today, now_iso)
-                db.upsert_secrets(store.client, [row])
-                store.secrets[slug] = row
-                stats["new_secrets"] = stats.get("new_secrets", 0) + 1
-            store.save_link(link_row(video["video_id"], it, secret_slug=slug))
-        else:
-            slug = v.match if v.match in store.glitches else None
-            if slug is None:
-                slug = f"trick-{slugify(it.name)}"[:90]
-                while slug in store.glitches:
-                    slug = f"{slug}-yt"[:90]
-                row = new_glitch_row(it.name, it.summary, video, slug, today, kind="trick")
-                row.update(steps=[s.text for s in it.steps], place=it.place, region=it.region,
-                           location_how=it.location_how, requirements=it.requirements.model_dump(),
-                           enriched_at=now_iso)
-                db.upsert_glitches(store.client, [row])
-                store.glitches[slug] = row
-                stats["new_tricks"] = stats.get("new_tricks", 0) + 1
-            store.save_link(link_row(video["video_id"], it, glitch_slug=slug))
-        stats["links"] = stats.get("links", 0) + 1
+    for video in todo:
+        vid, analysis = video["video_id"], dict(video["analysis"])
+        raw = [dict(x) for x in analysis["items"]]
+        col = "secret_slug" if topic.key == "secret" else "glitch_slug"
+        done_by_name = {l.get("name"): l[col] for l in store.links if l["video_id"] == vid and l.get(col)}
+        for x in raw:  # rows linked before per-item results were kept
+            if "result" not in x and x.get("name") in done_by_name:
+                x["result"] = done_by_name[x["name"]]
+        open_items = [(n, Item.model_validate(x)) for n, x in enumerate(raw) if "result" not in x]
+        for n, it in open_items:
+            if not (it.place or it.location_how or it.steps):
+                raw[n]["result"] = "skipped: no location or steps"  # useless without where/how
+        open_items = [(n, it) for n, it in open_items if "result" not in raw[n]]
+        cands = [{"key": f"i{n}", "title": it.name, "text": f"{it.summary or ''} {it.place or ''}"} for n, it in open_items]
+        verdicts, calls, err = discovery.triage_all(ITEM_THING[topic.key], cands, pool, dedupe.triage, dedupe.nearest)
+        stats["ai_calls"] += calls
+        if err:
+            stats[f"{topic.key}_triage_error"] = err
+        for n, it in open_items:
+            v = verdicts.get(f"i{n}")
+            if v is None:
+                continue  # AI failed for this one: retried next run
+            if not v.on_topic:
+                raw[n]["result"] = "rejected"
+                continue
+            if topic.key == "secret":
+                slug = v.match if v.match in store.secrets else None
+                if slug is None:
+                    if not (it.place or it.location_how):
+                        raw[n]["result"] = "skipped: new but no location"
+                        continue
+                    slug = slugify(it.name)[:80]
+                    while slug in store.secrets:
+                        slug = f"{slug}-yt"
+                    row = new_secret_row(it, video, slug, today, now_iso)
+                    db.upsert_secrets(store.client, [row])
+                    store.secrets[slug] = row
+                    pool.append((slug, dedupe.label(row)))
+                    stats["new_secrets"] = stats.get("new_secrets", 0) + 1
+                store.save_link(link_row(vid, it, secret_slug=slug))
+            else:
+                slug = v.match if v.match in store.glitches else None
+                if slug is None:
+                    slug = f"trick-{slugify(it.name)}"[:90]
+                    while slug in store.glitches:
+                        slug = f"{slug}-yt"[:90]
+                    row = new_glitch_row(it.name, it.summary, video, slug, today, kind="trick")
+                    row.update(steps=[s.text for s in it.steps], place=it.place, region=it.region,
+                               location_how=it.location_how, requirements=it.requirements.model_dump(),
+                               enriched_at=now_iso)
+                    db.upsert_glitches(store.client, [row])
+                    store.glitches[slug] = row
+                    pool.append((slug, dedupe.label(row)))
+                    stats["new_tricks"] = stats.get("new_tricks", 0) + 1
+                store.save_link(link_row(vid, it, glitch_slug=slug))
+            raw[n]["result"] = slug
+            stats["links"] = stats.get("links", 0) + 1
+        analysis.update(items=raw, linked=all("result" in x for x in raw))
+        store.update_video(vid, {"analysis": analysis, "updated_at": now_iso})
 
 
 def update_targets(store: Store, now_iso: str) -> int:
@@ -877,6 +908,8 @@ def run(force: bool = False, only: str | None = None) -> int:
             watch_stage(store, http, topic, now, stats, t0)
             if topic.key == "glitch":
                 identify_watched(store, now, stats)
+            else:
+                link_items(store, topic, now, stats)
             stats["updated"] = update_targets(store, now_iso)
 
             counts = {f"YouTube {topic.key} search": stats["search_found"]} if "search_found" in stats else {}
